@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.video-dialog:not([open]) {
+  display: none;
+}
+
+.video-dialog::backdrop {
+  background: rgba(8, 22, 30, 0.82);
+}
+
+.testimonial-track {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+body {
+  font-family: var(--font-discovery), "Discovery_Fs", "Assistant", sans-serif;
+  /* Default to Light (300); only 300 and 500 are used in the project. */
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: #ffffff;
+  color: #1d1d1d;
+}
+
+/* Buttons use the Light weight of Discovery_Fs (300). The attribute selectors
+   raise specificity above Tailwind's `font-medium` (0,1,0) so the CTA buttons
+   (styled <a>/<button> with gradient backgrounds) are overridden too. */
+button,
+a[class*="bg-gradient-to-"],
+button[class*="bg-gradient-to-"] {
+  font-weight: 300;
+}
+
+/* Thin scrollbar for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Marquee — continuous linear scroll, matching dap-agency.com.
+   The track holds two identical sets; translating by exactly one set (-50%)
+   loops seamlessly. Each tile carries its own trailing margin (not flex gap)
+   so the -50% point lines up perfectly with no per-loop jump. */
+@keyframes marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes marquee-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.animate-marquee-rtl,
+.animate-marquee-ltr {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.animate-marquee-rtl {
+  animation: marquee-rtl var(--marquee-speed, 100s) linear infinite;
+}
+.animate-marquee-ltr {
+  animation: marquee-ltr var(--marquee-speed, 120s) linear infinite;
+}
+
+/* Comparison table — subtle chevron pulse on the scroll hint (mobile). */
+@keyframes comparison-scroll-hint {
+  0%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  50% {
+    opacity: 1;
+    translate: -3px 0;
+  }
+}
+.comparison-scroll-chevron {
+  display: inline-block;
+  font-size: 18px;
+  line-height: 1;
+  color: #0180f5;
+  animation: comparison-scroll-hint 1.4s ease-in-out infinite;
+}
+.comparison-scroll-chevron--flip {
+  scale: -1 1;
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .comparison-scroll-chevron {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Comparison table — slim scroll indicator on mobile (hidden on desktop). */
+.comparison-scroll-track {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(1, 128, 245, 0.45) transparent;
+}
+.comparison-scroll-track::-webkit-scrollbar {
+  height: 6px;
+}
+.comparison-scroll-track::-webkit-scrollbar-track {
+  margin-inline: 8px;
+  background: transparent;
+}
+.comparison-scroll-track::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(1, 128, 245, 0.45);
+}
+@media (min-width: 1024px) {
+  .comparison-scroll-track {
+    scrollbar-width: none;
+  }
+  .comparison-scroll-track::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Soft fade at both edges (CSS mask, like the reference). */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+/* Pause the scroll while the user hovers the strip. */
+.marquee-pause:hover .animate-marquee-rtl,
+.marquee-pause:hover .animate-marquee-ltr {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rtl,
+  .animate-marquee-ltr {
+    animation: none;
+  }
+}
+
+/* Scroll-reveal — sections fade + rise into view. The hidden state is gated
+   behind `html.reveal-enabled`, which the ScrollReveal component adds only
+   after it has mounted and is about to observe. This is fail-safe: if JS does
+   not run (or errors), the class is never added and ALL content stays visible.
+   Also disabled entirely for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-enabled [data-reveal] {
+    opacity: 0;
+    /* Use the independent `translate` property (not `transform`) so the reveal
+       composes with — instead of overriding — any Tailwind transform utilities
+       an element uses for layout (e.g. -translate-y-1/2 centering). */
+    translate: 0 28px;
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, translate;
+  }
+  html.reveal-enabled [data-reveal].in-view {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Multi-step form — each step fades + rises in as it mounts (keyed by step). */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.step-in {
+  animation: step-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-in {
+    animation: none;
+  }
+}
+
+/* Success Stories carousel — content enters on slide change. */
+@keyframes success-enter-next {
+  from {
+    opacity: 0;
+    translate: 20px 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes success-enter-prev {
+  from {
+    opacity: 0;
+    translate: -20px 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .success-slide-enter-next {
+    animation: success-enter-next 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .success-slide-enter-prev {
+    animation: success-enter-prev 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
