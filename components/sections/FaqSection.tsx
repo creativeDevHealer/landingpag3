@@ -92,7 +92,7 @@ export default function FaqSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="whitespace-pre-wrap px-4 pb-6 text-right text-[16px] font-light leading-7 tracking-[-0.1px] text-[#0e2933] sm:px-6 sm:pb-7 sm:text-[17px] lg:text-[19px]">
+                    <p className="whitespace-pre-wrap px-4 pb-6 text-right text-[18px] font-light leading-7 tracking-[-0.1px] text-[#0e2933] sm:px-6 sm:pb-7 sm:text-[19px] lg:text-[19px]">
                       {item.a}
                     </p>
                   </div>

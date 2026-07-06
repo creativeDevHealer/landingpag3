@@ -59,7 +59,7 @@ export default function Hero() {
 
       {/* content */}
       <div className="relative z-20 mx-auto flex min-h-[560px] max-w-[820px] flex-col items-center justify-center px-6 pb-32 pt-40 text-center sm:min-h-[640px] sm:px-8 sm:pb-44 sm:pt-48 lg:min-h-[734px] lg:justify-start lg:px-6 lg:pb-56 lg:pt-56">
-        <span className="mb-5 rounded-full border border-[#72aaff]/45 px-5 py-2 text-[14px] tracking-[-0.2px] text-white sm:mb-7 sm:px-6 sm:py-2.5 sm:text-[16px]">
+        <span className="mb-5 rounded-full border border-[#72aaff]/45 px-6 py-2.5 text-[16px] tracking-[-0.2px] text-white sm:mb-7 sm:px-8 sm:py-3 sm:text-[18px] lg:px-10 lg:py-3.5 lg:text-[20px]">
           לעסקים, חברות וארגונים שרוצים לעבוד חכם יותר
         </span>
 

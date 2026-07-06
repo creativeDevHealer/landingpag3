@@ -25,7 +25,7 @@ export default function Footer() {
           </a>
         </nav>
 
-        <p className="text-[17px] text-white/50">
+        <p className="text-[18px] text-white/50">
           © {new Date().getFullYear()} deploy. כל הזכויות שמורות.
         </p>
       </div>

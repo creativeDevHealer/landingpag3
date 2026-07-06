@@ -55,7 +55,7 @@ export default function ComparisonScroll({
     <div className="relative mt-12 lg:mt-12">
       {canScroll && (
         <p
-          className="mb-3 flex items-center justify-center gap-2 text-center text-[14px] tracking-[-0.2px] text-[#6e7f85] lg:hidden"
+          className="mb-3 flex items-center justify-center gap-2 text-center text-[16px] tracking-[-0.2px] text-[#6e7f85] lg:hidden"
           aria-hidden
         >
           <span className="comparison-scroll-chevron">‹</span>

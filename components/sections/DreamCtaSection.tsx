@@ -19,7 +19,7 @@ export default function DreamCtaSection() {
             <br />
             הופכים אותה לנכס.
           </h2>
-          <p className="mt-4 text-[17px] leading-[1.9] tracking-[-0.3px] text-white/85 lg:text-[18px]">
+          <p className="mt-4 text-[18px] leading-[1.9] tracking-[-0.3px] text-white/85 lg:text-[20px]">
             ב-Deploy אנחנו מפתחים כלים פנים-ארגוניים
             <br />
             שנועדו לחיות בתוך השגרה: לנהל מידע, לקצר

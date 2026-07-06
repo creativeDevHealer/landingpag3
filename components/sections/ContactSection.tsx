@@ -223,7 +223,7 @@ function Field({
         </span>
       )}
       {error && (
-        <p className="mt-1 text-right text-[17px] text-[#ff5f57]">{error}</p>
+        <p className="mt-1 text-right text-[18px] text-[#ff5f57]">{error}</p>
       )}
     </div>
   );
@@ -430,7 +430,7 @@ export default function ContactSection() {
 
         {c.budget && sel && BUDGET_HINTS[sel] && (
           <p
-            className={`mt-4 rounded-xl px-4 py-3 text-right text-[17px] leading-6 ${BUDGET_HINTS[sel].tone}`}
+            className={`mt-4 rounded-xl px-4 py-3 text-right text-[18px] leading-6 ${BUDGET_HINTS[sel].tone}`}
           >
             {BUDGET_HINTS[sel].text}
           </p>
@@ -500,7 +500,7 @@ export default function ContactSection() {
               {status === "error" && (
                 <p
                   role="alert"
-                  className="mt-4 text-right text-[17px] text-[#ff5f57]"
+                  className="mt-4 text-right text-[18px] text-[#ff5f57]"
                 >
                   אירעה שגיאה בשליחה. נסו שוב או פנו אלינו ישירות.
                 </p>

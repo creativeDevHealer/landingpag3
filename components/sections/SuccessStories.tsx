@@ -203,7 +203,7 @@ export default function SuccessStories() {
                     >
                       <CountUp key={`${active}-${s.value}`} value={s.value} />
                     </p>
-                    <p className="text-[17px]">{s.label}</p>
+                    <p className="text-[18px]">{s.label}</p>
                   </div>
                 ))}
               </div>

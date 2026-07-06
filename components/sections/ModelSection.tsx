@@ -41,7 +41,7 @@ function ModelCard({ card, delay }: { card: Card; delay: number }) {
         <h3 className="min-h-[2.5em] text-[22px] font-medium leading-tight tracking-[-0.6px] text-[#0e2a33] sm:text-[24px] lg:text-[26px]">
           {card.title}
         </h3>
-        <p className="text-[15px] leading-[1.55] text-[#6e7f85] sm:text-[16px] lg:text-[17px]">
+        <p className="text-[17px] leading-[1.55] text-[#6e7f85] sm:text-[18px] lg:text-[19px]">
           {card.desc}
         </p>
       </div>
