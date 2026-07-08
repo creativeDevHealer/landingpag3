@@ -15,60 +15,57 @@ type Choice = {
 const CHOICES: Choice[] = [
   {
     key: "build",
-    title: "מה אתם רוצים לפתח?",
-    subtitle: "בחרו את מה שהכי קרוב לרעיון שלכם. אפשר לדייק בהמשך.",
+    title: "מה האתגר המרכזי שתרצו לפתור בעסק?",
+    subtitle: "בחרו את התחום שייצר את האימפקט הכי משמעותי עבורכם.",
     options: [
-      { v: "אפליקציית מובייל", icon: "/assets/form/1.svg" },
-      { v: "מערכת SaaS", icon: "/assets/form/2.svg" },
-      { v: "דשבורד או מערכת ניהול", icon: "/assets/form/3.svg" },
-      { v: "אוטומציה / מערכת פנימית", icon: "/assets/form/4.svg" },
-      { v: "עדיין לא בטוחים", icon: "/assets/form/5.svg" },
+      { v: "אוטומציה של תהליכים ידניים שחוזרים על עצמם", icon: "/assets/form/1.svg" },
+      { v: "שילוב AI לשיפור השירות (צ'אטבוטים / מענה חכם)", icon: "/assets/form/2.svg" },
+      { v: "מערכת ניהול פנימית (CRM / דשבורד מותאם אישית)", icon: "/assets/form/3.svg" },
+      { v: "סנכרון וחיבור בין מערכות קיימות", icon: "/assets/form/4.svg" },
+      { v: "לא בטוחים, נשמח לייעוץ ומיפוי צרכים", icon: "/assets/form/5.svg" },
     ],
   },
   {
     key: "stage",
-    title: "איפה המיזם נמצא היום?",
+    title: "איך העסק מתנהל היום מבחינה טכנולוגית?",
     options: [
-      { v: "יש רעיון בלבד" },
-      { v: "יש אפיון ראשוני" },
-      { v: "יש לקוחות / משתמשים ראשונים" },
-      { v: "יש מוצר קיים שצריך לשפר" },
-      { v: "עדיין בשלב בדיקה" },
+      { v: "הרבה מאוד עבודה ידנית ואקסלים" },
+      { v: "משתמשים בהרבה כלים שלא מדברים אחד עם השני" },
+      { v: "יש אוטומציות בסיסיות אבל הן לא מספיקות/קורסות" },
+      { v: "יש מערכת קיימת שצריך להחליף או לשדרג משמעותית" },
     ],
   },
   {
     key: "timing",
-    title: "מתי תרצו להתחיל את הפרויקט?",
+    title: "מתי תרצו להתחיל להטמיע את הפתרון?",
     options: [
-      { v: "מיידית" },
+      { v: "מיידית (זה עולה לנו בזמן/כסף)" },
       { v: "במהלך החודש הקרוב" },
       { v: "בחודשים הקרובים" },
-      { v: "רק בודקים אפשרויות כרגע" },
+      { v: "רק בודקים אפשרויות והיתכנות" },
     ],
   },
   {
     key: "goal",
-    title: "מה המטרה הכי חשובה כרגע?",
+    title: "מה התוצאה שהכי תעזור לעסק עכשיו?",
     options: [
-      { v: "לצאת לשוק עם מוצר ראשון" },
-      { v: "לגבש תוכנית למוצר לפני פיתוח" },
-      { v: "לשדרג מוצר קיים" },
-      { v: "להציג למשקיעים / שותפים" },
-      { v: "לבדוק ביקוש מול לקוחות" },
-      { v: "עדיין מחפשים כיוון לפני פיתוח" },
+      { v: "לחסוך זמן עבודה יקר של הצוות" },
+      { v: "לאפשר לעסק לגדול מבלי לגייס עוד עובדים" },
+      { v: "להקטין טעויות אנוש ולשפר סדר וארגון" },
+      { v: "לשפר משמעותית את חווית הלקוח והשירות" },
+      { v: "לחתוך בהוצאות על תוכנות מיותרות" },
     ],
   },
   {
     key: "budget",
     title: "מה טווח התקציב המשוער לפרויקט?",
-    subtitle:
-      "לא חייבים לדעת מספר מדויק. הטווח עוזר לנו להבין אם המסלול מתאים ומה נכון להציע.",
+    subtitle: "פתרונות טכנולוגיים מתומחרים לפי מורכבות. בחרו את הטווח הריאלי עבור העסק.",
     budget: true,
     options: [
       { v: "10,000-30,000 ש״ח" },
       { v: "30,000-80,000 ש״ח" },
       { v: "80,000 ש״ח ומעלה" },
-      { v: "עדיין לא יודעים" },
+      { v: "צריכים ייעוץ כדי להבין עלויות" },
     ],
   },
 ];
@@ -76,15 +73,19 @@ const CHOICES: Choice[] = [
 const BUDGET_HINTS: Record<string, { tone: string; text: string }> = {
   "10,000-30,000 ש״ח": {
     tone: "bg-[#fdf6e3] text-[#8a6d1f]",
-    text: "חשוב לדעת: מוצר מלא עם אפיון, UI/UX, פיתוח ובדיקות לרוב מתחיל מתקציב גבוה יותר. אם מדובר בבדיקת רעיון ראשונית, נוכל להבין בשיחה אם יש דרך נכונה להתחיל.",
+    text: "יכול להתאים לאוטומציה נקודתית או POC שמוכיח ערך לפני הרחבה לשאר הארגון.",
   },
   "30,000-80,000 ש״ח": {
     tone: "bg-[#f4f7fb] text-[#5a6b78]",
-    text: "יכול להתאים לשלב ממוקד כמו אפיון, בדיקת כיוון או MVP מצומצם. בשיחה נבין אם יש מסלול נכון להתחיל ממנו.",
+    text: "טווח שמתאים לרוב לפרויקט ממוקד — חיבור מערכות, דשבורד ניהולי או אוטומציה של תהליך מרכזי.",
   },
   "80,000 ש״ח ומעלה": {
     tone: "bg-[#eef9f0] text-[#2f7d45]",
-    text: "מעולה. זה הטווח שבו בדרך כלל אפשר לבנות מוצר משמעותי ומוכן לשלב הבא.",
+    text: "מעולה. מאפשר לבנות תשתית טכנולוגית משמעותית שמחברת את כל הכלים וחוסכת זמן תפעולי.",
+  },
+  "צריכים ייעוץ כדי להבין עלויות": {
+    tone: "bg-[#f4f7fb] text-[#5a6b78]",
+    text: "מעולה. בשיחת המיפוי נעבור על התהליכים בעסק ונראה מה ההשקעה הנדרשת ומה ה-ROI הצפוי.",
   },
 };
 
@@ -255,6 +256,32 @@ const EMPTY: Data = {
   budget: "",
 };
 
+const MESSAGE_LABEL = "ספרו על העסק / התהליך";
+
+function buildFormSummary(data: Data) {
+  const lines = [
+    `שם מלא: ${data.name.trim()}`,
+    `טלפון: ${data.phone.trim()}`,
+    `אימייל: ${data.email.trim()}`,
+  ];
+
+  if (data.message.trim()) {
+    lines.push(`${MESSAGE_LABEL}: ${data.message.trim()}`);
+  }
+
+  for (const choice of CHOICES) {
+    if (data[choice.key]) {
+      lines.push(`${choice.title} ${data[choice.key]}`);
+    }
+  }
+
+  if (data.budget && BUDGET_HINTS[data.budget]) {
+    lines.push(`הערת תקציב: ${BUDGET_HINTS[data.budget].text}`);
+  }
+
+  return lines.join("\n");
+}
+
 function buildPayload(
   data: Data,
   meta: {
@@ -263,7 +290,8 @@ function buildPayload(
     isComplete: boolean;
   },
 ) {
-  return {
+  const payload: Record<string, string | number | boolean> = {
+    source: "business.dply.co",
     submissionId: meta.submissionId,
     completedStep: meta.completedStep,
     totalSteps: TOTAL_STEPS,
@@ -273,17 +301,23 @@ function buildPayload(
     phone: data.phone.trim(),
     email: data.email.trim(),
     message: data.message.trim(),
-    build: data.build,
-    stage: data.stage,
-    timing: data.timing,
-    goal: data.goal,
-    budget: data.budget,
-    "מה לפתח": data.build,
-    "שלב המיזם": data.stage,
-    "מתי להתחיל": data.timing,
-    מטרה: data.goal,
-    "טווח תקציב": data.budget,
+    "שם מלא": data.name.trim(),
+    טלפון: data.phone.trim(),
+    אימייל: data.email.trim(),
+    [MESSAGE_LABEL]: data.message.trim(),
+    summary: buildFormSummary(data),
   };
+
+  for (const choice of CHOICES) {
+    payload[choice.key] = data[choice.key];
+    payload[choice.title] = data[choice.key];
+  }
+
+  if (data.budget && BUDGET_HINTS[data.budget]) {
+    payload["הערת תקציב"] = BUDGET_HINTS[data.budget].text;
+  }
+
+  return payload;
 }
 
 export default function ContactSection() {
@@ -481,8 +515,8 @@ export default function ContactSection() {
             <textarea
               value={data.message}
               onChange={(e) => set("message", e.target.value)}
-              placeholder="במשפט אחד, ספרו קצת על המיזם שלכם (אופציונלי)"
-              aria-label="ספרו על המיזם"
+              placeholder="במשפט אחד, ספרו על העסק או התהליך (אופציונלי)"
+              aria-label={MESSAGE_LABEL}
               rows={4}
               className="w-full resize-none rounded-xl border border-[#e6ecf5] bg-white px-5 py-4 text-right text-[19px] text-[#0e2933] placeholder:text-[#9aa6b2] focus:border-[#0180f5] focus:outline-none focus:ring-2 focus:ring-[#0180f5]/20"
             />
@@ -558,9 +592,9 @@ export default function ContactSection() {
                 ונמצאים בבדיקה.
               </h2>
               <p className="mx-auto mt-4 max-w-[520px] text-[18px] leading-7 text-[#6e7f85]">
-                הצוות שלנו עובר עכשיו על הנתונים כדי לוודא שיש היתכנות טכנולוגית
-                ועסקית למיזם. אם נזהה התאמה, ניצור איתך קשר ב-24-48 השעות הקרובות
-                לתיאום שיחת אפיון ממוקדת.
+                הצוות שלנו עובר עכשיו על הנתונים כדי להבין איפה אפשר לייעל
+                תהליכים בעסק. אם נזהה התאמה, ניצור איתך קשר ב-24-48 השעות הקרובות
+                לתיאום שיחת מיפוי פערים.
               </p>
               <button
                 type="button"
@@ -622,7 +656,7 @@ export default function ContactSection() {
                   className="flex-1 rounded-xl bg-gradient-to-t from-[#0180f5] to-[#72aaff] py-4 text-center text-[20px] font-medium text-white shadow-[0_14px_34px_-12px_rgba(1,128,245,0.7)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 lg:text-[22px]"
                 >
                   {step === 0
-                    ? "לשיחת ייעוץ עבור המיזם שלך"
+                    ? "לשיחת מיפוי פערים לעסק שלך"
                     : isLast
                       ? status === "sending"
                         ? "שולח..."
