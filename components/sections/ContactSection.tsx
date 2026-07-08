@@ -1,11 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
-
-// Paste your Formspree (or other form-backend) endpoint here, or set
-// NEXT_PUBLIC_FORM_ENDPOINT in your environment. e.g. https://formspree.io/f/xxxxxxx
-const FORM_ENDPOINT =
-  process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "https://formspree.io/f/your-id";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 /* ------------------------------------------------------------ step config */
 
@@ -94,6 +89,11 @@ const BUDGET_HINTS: Record<string, { tone: string; text: string }> = {
 };
 
 const TOTAL_STEPS = CHOICES.length + 1; // contact + questions
+
+// After step 1 (contact details), wait before sending so users who keep
+// filling the form get one webhook with all accumulated answers instead of
+// contact-only followed by updates a few seconds later.
+const PARTIAL_SEND_DELAY_MS = 45_000;
 
 /* --------------------------------------------------------------- atoms */
 
@@ -255,7 +255,41 @@ const EMPTY: Data = {
   budget: "",
 };
 
+function buildPayload(
+  data: Data,
+  meta: {
+    submissionId: string;
+    completedStep: number;
+    isComplete: boolean;
+  },
+) {
+  return {
+    submissionId: meta.submissionId,
+    completedStep: meta.completedStep,
+    totalSteps: TOTAL_STEPS,
+    isComplete: meta.isComplete,
+    submittedAt: new Date().toISOString(),
+    name: data.name.trim(),
+    phone: data.phone.trim(),
+    email: data.email.trim(),
+    message: data.message.trim(),
+    build: data.build,
+    stage: data.stage,
+    timing: data.timing,
+    goal: data.goal,
+    budget: data.budget,
+    "מה לפתח": data.build,
+    "שלב המיזם": data.stage,
+    "מתי להתחיל": data.timing,
+    מטרה: data.goal,
+    "טווח תקציב": data.budget,
+  };
+}
+
 export default function ContactSection() {
+  const submissionIdRef = useRef(crypto.randomUUID());
+  const pendingSendRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dataRef = useRef<Data>(EMPTY);
   const [step, setStep] = useState(0); // 0 = contact, 1..N = questions
   const [data, setData] = useState<Data>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -265,6 +299,36 @@ export default function ContactSection() {
 
   const set = (k: keyof Data, v: string) =>
     setData((d) => ({ ...d, [k]: v }));
+
+  useEffect(() => {
+    dataRef.current = data;
+  }, [data]);
+
+  useEffect(
+    () => () => {
+      if (pendingSendRef.current) clearTimeout(pendingSendRef.current);
+    },
+    [],
+  );
+
+  function cancelPendingSend() {
+    if (pendingSendRef.current) {
+      clearTimeout(pendingSendRef.current);
+      pendingSendRef.current = null;
+    }
+  }
+
+  function schedulePartialSend(completedStep: number) {
+    cancelPendingSend();
+    pendingSendRef.current = setTimeout(() => {
+      pendingSendRef.current = null;
+      void sendFormData({
+        completedStep,
+        isComplete: false,
+        formData: dataRef.current,
+      });
+    }, PARTIAL_SEND_DELAY_MS);
+  }
 
   function validateContact(): Errors {
     const next: Errors = {};
@@ -278,31 +342,35 @@ export default function ContactSection() {
     return next;
   }
 
-  async function submit() {
-    setStatus("sending");
+  async function sendFormData({
+    completedStep,
+    isComplete,
+    blocking = false,
+    formData = data,
+  }: {
+    completedStep: number;
+    isComplete: boolean;
+    blocking?: boolean;
+    formData?: Data;
+  }) {
+    if (blocking) setStatus("sending");
+
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      const res = await fetch("/api/form-submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: data.name.trim(),
-          phone: data.phone.trim(),
-          email: data.email.trim(),
-          message: data.message.trim(),
-          "מה לפתח": data.build,
-          "שלב המיזם": data.stage,
-          "מתי להתחיל": data.timing,
-          "מטרה": data.goal,
-          "טווח תקציב": data.budget,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          buildPayload(formData, {
+            submissionId: submissionIdRef.current,
+            completedStep,
+            isComplete,
+          }),
+        ),
       });
       if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-      setStatus("success");
+      if (isComplete) setStatus("success");
     } catch {
-      setStatus("error");
+      if (blocking) setStatus("error");
     }
   }
 
@@ -312,18 +380,28 @@ export default function ContactSection() {
       setErrors(found);
       if (Object.keys(found).length > 0) return;
       setStep(1);
+      schedulePartialSend(1);
       return;
     }
     const cfg = CHOICES[step - 1];
-    if (!data[cfg.key]) return; // require a selection
+    if (!data[cfg.key]) return;
     if (step === TOTAL_STEPS - 1) {
-      submit();
+      cancelPendingSend();
+      void sendFormData({
+        completedStep: TOTAL_STEPS,
+        isComplete: true,
+        blocking: true,
+      });
       return;
     }
+    cancelPendingSend();
+    void sendFormData({ completedStep: step + 1, isComplete: false });
     setStep((s) => s + 1);
   }
 
   function reset() {
+    cancelPendingSend();
+    submissionIdRef.current = crypto.randomUUID();
     setStep(0);
     setData(EMPTY);
     setErrors({});
