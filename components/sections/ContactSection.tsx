@@ -298,7 +298,11 @@ export default function ContactSection() {
   >("form");
 
   const set = (k: keyof Data, v: string) =>
-    setData((d) => ({ ...d, [k]: v }));
+    setData((d) => {
+      const next = { ...d, [k]: v };
+      dataRef.current = next;
+      return next;
+    });
 
   useEffect(() => {
     dataRef.current = data;
@@ -318,14 +322,24 @@ export default function ContactSection() {
     }
   }
 
-  function schedulePartialSend(completedStep: number) {
+  function getCompletedStep(formData: Data) {
+    let completed = 1;
+    for (const choice of CHOICES) {
+      if (formData[choice.key]) completed += 1;
+      else break;
+    }
+    return completed;
+  }
+
+  function schedulePartialSend() {
     cancelPendingSend();
     pendingSendRef.current = setTimeout(() => {
       pendingSendRef.current = null;
+      const formData = dataRef.current;
       void sendFormData({
-        completedStep,
+        completedStep: getCompletedStep(formData),
         isComplete: false,
-        formData: dataRef.current,
+        formData,
       });
     }, PARTIAL_SEND_DELAY_MS);
   }
@@ -346,13 +360,14 @@ export default function ContactSection() {
     completedStep,
     isComplete,
     blocking = false,
-    formData = data,
+    formData,
   }: {
     completedStep: number;
     isComplete: boolean;
     blocking?: boolean;
     formData?: Data;
   }) {
+    const payloadData = formData ?? dataRef.current;
     if (blocking) setStatus("sending");
 
     try {
@@ -360,7 +375,7 @@ export default function ContactSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          buildPayload(formData, {
+          buildPayload(payloadData, {
             submissionId: submissionIdRef.current,
             completedStep,
             isComplete,
@@ -374,29 +389,31 @@ export default function ContactSection() {
     }
   }
 
-  function next() {
+  async function next() {
     if (step === 0) {
       const found = validateContact();
       setErrors(found);
       if (Object.keys(found).length > 0) return;
+      dataRef.current = data;
       setStep(1);
-      schedulePartialSend(1);
+      schedulePartialSend();
       return;
     }
     const cfg = CHOICES[step - 1];
     if (!data[cfg.key]) return;
     if (step === TOTAL_STEPS - 1) {
       cancelPendingSend();
-      void sendFormData({
+      await sendFormData({
         completedStep: TOTAL_STEPS,
         isComplete: true,
         blocking: true,
+        formData: dataRef.current,
       });
       return;
     }
     cancelPendingSend();
-    void sendFormData({ completedStep: step + 1, isComplete: false });
     setStep((s) => s + 1);
+    schedulePartialSend();
   }
 
   function reset() {
