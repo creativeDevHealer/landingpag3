@@ -1,6 +1,5 @@
 import Hero from "@/components/sections/Hero";
 // import DevToolsSection from "@/components/sections/DevToolsSection";
-import SuccessStories from "@/components/sections/SuccessStories";
 import ModelSection from "@/components/sections/ModelSection";
 import LogosSection from "@/components/sections/LogosSection";
 import StatsSection from "@/components/sections/StatsSection";
@@ -28,12 +27,11 @@ export default function Home() {
         {/* <DevToolsSection /> */}
         <LogosSection />
         <ModelSection />
-        <SuccessStories />
         <StatsSection />
         <ComparisonSection />
+        <ReasonsSection />
         <MosaicSection />
         {/* <ShowcaseSection /> */}
-        <ReasonsSection />
         <FounderStorySection />
         <ServicesSection />
         <DreamCtaSection />

@@ -1,131 +1,126 @@
-import ComparisonScroll from "@/components/ComparisonScroll";
+"use client";
 
-const criteria = [
-  "מתי זה מתאים",
-  "איך מעדכנים",
-  "מה רואים ביחד"
+import { useState } from "react";
+
+const alternatives = [
+  { id: "manual", name: "עבודה ידנית", kind: "במערכות הקיימות" },
+  { id: "monday", name: "monday CRM", kind: "מערכת לניהול מכירות", url: "https://monday.com/crm" },
+  { id: "make", name: "Make", kind: "פלטפורמת אוטומציה", url: "https://www.make.com/en" },
+  { id: "bi", name: "BiAiVision", kind: "פיתוח מערכות AI", url: "https://www.biaivision.com/" },
+] as const;
+
+type Alternative = typeof alternatives[number]["id"];
+type Row = { label: string; deploy: string } & Record<Alternative, string>;
+
+const rows: Row[] = [
+  {
+    label: "מי מקים את התהליך?",
+    deploy: "אנחנו ממפים עם הצוות, בונים את הסוכן ומטמיעים אותו בעסק.",
+    manual: "הצוות מחלק משימות ועובד בכלים שכבר יש לו.",
+    monday: "הצוות או מיישם מתאימים את ה־CRM למכירות.",
+    make: "הצוות או מיישם בונים תרחיש בעורך חזותי.",
+    bi: "בית הפיתוח בונה מערכת AI לפי צורכי העסק.",
+  },
+  {
+    label: "נכנסה בקשה מלקוח",
+    deploy: "הסוכן קורא את הבקשה, בודק פרטים ומכין הצעה לאישור.",
+    manual: "עובד קורא את המייל, מחפש מחיר ומכין הצעה.",
+    monday: "ההתכתבות מתועדת בכרטיס והסוכנים מסייעים במעקב.",
+    make: "מייל יכול להפעיל רצף של פעולות שהוגדר מראש.",
+    bi: "המערכת יכולה לחלץ נתונים ממסמך וליצור טיוטה.",
+  },
+  {
+    label: "העבודה עוברת בין מערכות",
+    deploy: "אנחנו מחברים למשל בין תיבת המייל, המחירון וכרטיס הלקוח.",
+    manual: "העובד עובר בין חלונות ומעתיק את הפרטים.",
+    monday: "מחברים את כלי המכירה והתקשורת ל־CRM.",
+    make: "מחברים אפליקציות ומגדירים איזה מידע עובר ביניהן.",
+    bi: "משלבים נתונים ופעולות כחלק מהמערכת שנבנתה.",
+  },
+  {
+    label: "חסר מחיר או נדרש אישור",
+    deploy: "הסוכן מעביר לאחראי את הבקשה ומציין בדיוק מה חסר.",
+    manual: "העובד מזהה את החוסר ומברר מול האחראי.",
+    monday: "הצוות מטפל בחריג מתוך כרטיס הלקוח או המשימות.",
+    make: "המיישם מגדיר מסלול חלופי והתראה למקרה כזה.",
+    bi: "אפשר להוסיף אישור אנושי כשלב בתהליך.",
+  },
+  {
+    label: "היקף הפניות עולה",
+    deploy: "הסוכן מכין את הבקשות הרגילות. הצוות מתפנה לאישורים ולחריגים.",
+    manual: "כל בקשה נוספת דורשת עוד זמן מאחד העובדים.",
+    monday: "אוטומציות המכירה מפחיתות את עבודת התיעוד והמעקב.",
+    make: "בקשות נוספות מפעילות שוב את התרחיש שנבנה.",
+    bi: "אפשר להעביר סריקה ועיבוד של מסמכים למערכת.",
+  },
+  {
+    label: "איך בודקים ביצועים?",
+    deploy: "משווים זמן עובד לבקשה, כמות שטופלה ותיקונים שנדרשו.",
+    manual: "דוגמים תיקים וסופרים ידנית כמה זמן הושקע.",
+    monday: "לוחות המכירות מרכזים פעילות, עסקאות ותחזית.",
+    make: "היסטוריית הרצות מציגה ביצועים ותקלות בתרחיש.",
+    bi: "דשבורדים מציגים מדדים, התראות והתקדמות ליעדים.",
+  },
+  {
+    label: "אפשר לחסוך בגיוס או לצמצם תקן?",
+    deploy: "מודדים שעות שהתפנו ומוודאים שהצוות עומד בעומס גם אחרי אישורים ותיקונים.",
+    manual: "בודקים כמה בקשות נוספות הצוות הקיים מסוגל לסיים ביום.",
+    monday: "מודדים כמה שעות תיעוד ומעקב נחסכו לאנשי המכירות.",
+    make: "משווים את שעות העבודה שנחסכו לזמן שמושקע בתחזוקת התרחיש.",
+    bi: "בודקים אילו משימות עברו למערכת וכמה בדיקות נשארו לצוות.",
+  },
+  {
+    label: "מתי זה מתאים?",
+    deploy: "כשהעבודה מפוזרת בין כלים ורוצים צוות שייקח אחריות על ההטמעה.",
+    manual: "כשהמשימה נדירה והטיפול הידני עדיין משתלם.",
+    monday: "כשהמטרה העיקרית היא לנהל מכירות ב־CRM אחד.",
+    make: "כשיש מי שיבנה ויתחזק את התרחישים בעסק.",
+    bi: "כשמחפשים פיתוח מערכת AI עם מסכים ותהליכים מותאמים.",
+  },
 ];
-
-const manual = [
-  "תהליך קטן ומשתנה",
-  "מזינים בכל קובץ",
-  "מה שרשום בגיליון"
-];
-
-const generic = [
-  "יש כלי שמתאים לעבודה",
-  "לפי אפשרויות הכלי",
-  "דוחות שהכלי מציע"
-];
-
-const deploy = [
-  "המשימה עוברת בין כלים",
-  "הסוכן קורא ומעדכן",
-  "מה בוצע ומה דורש אישור"
-];
-
-// Plain (white-panel) column: header + bottom-aligned rows with full-width separators.
-function PlainColumn({ header, values }: { header: string; values: string[] }) {
-  return (
-    <div className="flex min-w-[150px] flex-1 flex-col">
-      <div className="flex h-[80px] items-center justify-center px-4 text-center text-[21px] font-medium tracking-[-0.6px] text-[#0e2a33] lg:px-6 lg:text-[25px]">
-        {header}
-      </div>
-      {values.map((v, i) => (
-        <div
-          key={i}
-          className="flex h-[61px] items-end justify-center border-t border-[rgba(223,226,239,0.32)] px-4 pb-[14px] text-center text-[18px] tracking-[-0.5px] text-[#0e2a33] lg:px-6 lg:text-[20px]"
-        >
-          {v}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export default function ComparisonSection() {
+  const [selected, setSelected] = useState<Alternative>("manual");
   return (
-    <section className="relative overflow-hidden bg-[#e7f1fb] py-14 lg:py-24">
-      {/* decorative question marks (Figma 195:1270 left / 195:1268 right) */}
-      <img loading="lazy" decoding="async"
-        src="/assets/question2.svg"
-        alt=""
-        className="pointer-events-none absolute left-[19%] top-[78px] hidden w-[46px] rotate-[8deg] opacity-[0.18] sm:block"
-      />
-      <img loading="lazy" decoding="async"
-        src="/assets/question1.svg"
-        alt=""
-        className="pointer-events-none absolute right-[14%] top-[118px] hidden w-[58px] -rotate-[10deg] opacity-[0.18] sm:block"
-      />
-
-      <div className="mx-auto max-w-[1320px] px-6">
-        {/* heading */}
-        <div className="relative z-10 mx-auto flex max-w-[680px] flex-col items-center gap-3 text-center">
-          <h2 data-reveal className="text-[30px] font-light leading-tight tracking-[-1.44px] text-[#0e2a33] sm:text-[34px] lg:text-[52px]">
-            מוצר מדף, עבודה ידנית או
-            <br />
-            <span className="font-medium">מערכת עם סוכן AI?</span>
+    <section id="workflow-comparison" aria-labelledby="comparison-title" className="bg-[#e7f1fb] px-4 py-14 sm:px-6 lg:py-20">
+      <div className="mx-auto max-w-[1380px]">
+        <header data-reveal className="mx-auto max-w-[760px] text-center">
+          <h2 id="comparison-title" className="text-[34px] font-light leading-[1.13] tracking-[-1.3px] text-[#0e2a33] sm:text-[44px] lg:text-[54px]">
+            מה משתנה בעסק <strong className="block font-medium">כשסוכן AI מטפל בבקשה?</strong>
           </h2>
-          <p data-reveal className="text-[20px] leading-7 tracking-[-0.54px] text-[#6e7f85] lg:text-[22px]">
-            כשמשימה דורשת לקרוא בקשה, לבדוק נתונים ולפעול בכמה מערכות, אפשר להטמיע סוכן שיעשה את הרצף הזה.
+          <p className="mx-auto mt-4 max-w-[650px] text-[18px] leading-[1.5] text-[#45606d] sm:text-[21px]">
+            קחו בקשה להצעת מחיר. מי קורא אותה, מי בודק את המחיר, וכמה נשאר לצוות לעשות כשנכנסות עוד מאה בקשות?
           </p>
+        </header>
+        <div className="compare-controls mt-7">
+          <label htmlFor="compare-with">להשוות את דיפלוי מול</label>
+          <select id="compare-with" value={selected} onChange={e => setSelected(e.target.value as Alternative)}>
+            {alternatives.map(alt => <option key={alt.id} value={alt.id}>{alt.name}</option>)}
+          </select>
         </div>
-
-        {/* table — DOM order right→left in RTL: criteria, deploy, (generic + manual).
-            The py contains the elevated cards so they don't trigger a scrollbar. */}
-        <ComparisonScroll>
-          <div className="mx-auto flex min-w-[940px] max-w-[1200px] items-start justify-center">
-            {/* criteria — dark navy card (RIGHT). Pushed down (mt) so its rows
-                align with the data rows, without the tall empty header spacer. */}
-            <div className="relative z-20 mt-[60px] flex min-w-[230px] flex-col self-start rounded-r-[24px] bg-gradient-to-b from-[#1a3c4b] to-[#01212e] px-6 py-5">
-              {criteria.map((c, i) => (
-                <div
-                  key={i}
-                  className="flex h-[61px] items-end justify-start  pb-[14px] text-right text-[18px] font-medium tracking-[-0.6px] text-[#f8fbff] lg:text-[21px]"
-                >
-                  {c}
-                </div>
-              ))}
-            </div>
-
-            {/* deploy — elevated white card with blue border (overlaps neighbours) */}
-            <div className="relative z-30 -my-11 flex min-w-[290px] flex-col rounded-[26px] border-[5px] border-[rgba(1,128,245,0.12)] bg-gradient-to-b from-white to-[#eef5ff] px-6 py-11 shadow-[0_30px_80px_rgba(14,42,51,0.10)]">
-              <div className="flex h-[80px] items-center justify-center">
-                <img loading="lazy" decoding="async"
-                  src="/assets/brand/deploy-logo-color.svg"
-                  alt="deploy"
-                  className="h-8 w-[150px] object-contain"
-                />
-              </div>
-              {deploy.map((v, i) => (
-                <div
-                  key={i}
-                  className="flex h-[61px] items-end justify-center border-t border-[rgba(223,226,239,0.32)] pb-[14px] text-center text-[18px] font-medium tracking-[-0.5px] text-[#0e2a33] lg:text-[20px]"
-                >
-                  {v}
-                </div>
-              ))}
-            </div>
-
-            {/* generic + manual on a white rounded panel (LEFT) */}
-            <div className="flex flex-1 rounded-l-[24px] bg-white px-4">
-              <PlainColumn header="מערכת מדף" values={generic} />
-              <PlainColumn header="אקסל וטבלאות" values={manual} />
-            </div>
-          </div>
-        </ComparisonScroll>
-
-        {/* footer */}
-        <div className="mx-auto mt-10 flex max-w-[620px] flex-col items-center gap-5 text-center">
-
-          <a
-            href="#contact"
-            data-reveal
-            className="rounded-lg bg-gradient-to-b from-[#63a3fe] to-[#1687f7] px-8 py-3.5 text-[20px] font-medium text-white transition-transform hover:-translate-y-0.5 lg:text-[22px]"
-          >
-            לתיאום שיחת מיפוי
-          </a>
+        <div className="workflow-table-wrap">
+          <table className="workflow-table">
+            <caption className="sr-only">השוואת טיפול בבקשה של לקוח, מהקמה עד מדידת ביצועים</caption>
+            <thead><tr>
+              <th scope="col" className="criteria-head">שלב בעבודה</th>
+              <th scope="col" className="deploy-cell">
+                <img src="/assets/brand/deploy-logo-color.svg" width={112} height={30} alt="דיפלוי" />
+                <span>סוכנים בהטמעה לעסק</span>
+              </th>
+              {alternatives.map(alt => <th key={alt.id} scope="col" className={alt.id === selected ? "alt-cell chosen" : "alt-cell"}><bdi>{alt.name}</bdi><span>{alt.kind}</span></th>)}
+            </tr></thead>
+            <tbody>{rows.map(row => <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              <td className="deploy-cell">{row.deploy}</td>
+              {alternatives.map(alt => <td key={alt.id} className={alt.id === selected ? "alt-cell chosen" : "alt-cell"}>{row[alt.id]}</td>)}
+            </tr>)}</tbody>
+          </table>
         </div>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[15px] text-[#49636f]">
+          <span>למידע על החלופות</span>
+          {alternatives.map(alt => "url" in alt && <a key={alt.id} href={alt.url} target="_blank" rel="noopener noreferrer" className="underline decoration-[#8ca5b4] underline-offset-4"><bdi>{alt.name}</bdi></a>)}
+        </div>
+        <div data-reveal className="mt-8 text-center"><a href="#contact" className="inline-block rounded-xl bg-gradient-to-t from-[#0180f5] to-[#63a3fe] px-8 py-3.5 text-xl font-medium text-white">לתיאום שיחת מיפוי</a></div>
       </div>
     </section>
   );

@@ -51,7 +51,7 @@ function ModelCard({ card, delay }: { card: Card; delay: number }) {
 
 export default function ModelSection() {
   return (
-    <section id="examples" className="bg-white pb-14 lg:pb-24">
+    <section id="examples" className="bg-white pb-14 pt-7 sm:pt-10 lg:pb-20 lg:pt-12">
       <div className="mx-auto max-w-[1200px] px-6">
         {/* heading */}
         <div
@@ -67,7 +67,7 @@ export default function ModelSection() {
         </div>
 
         {/* cards — three equal columns */}
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 md:items-stretch">
+        <div className="mt-6 grid grid-cols-1 sm:mt-8 gap-6 md:grid-cols-3 md:items-stretch">
           {cards.map((card, i) => (
             <ModelCard key={card.title} card={card} delay={i * 80} />
           ))}

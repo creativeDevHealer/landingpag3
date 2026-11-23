@@ -1,98 +1,73 @@
+"use client";
 
+import { useState } from "react";
 
-const items = [
-  "כמה זמן עובר מפנייה של לקוח ועד שחוזרים אליו?",
-  "כמה יחידות חסרות כשמשווים את הקופה לספירה במחסן?",
-  "כמה כסף מופיע בחשבוניות שעדיין פתוחות?"
+const measures = [
+  { title: "מכירות", description: "משווים כמה זמן עבר מקבלת פנייה למענה ראשון, וכמה דקות איש המכירות השקיע בהכנת ההצעה." },
+  { title: "תפעול", description: "סופרים כמה הזמנות הושלמו באותו שבוע, כמה חזרו לתיקון וכמה מהן דרשו התערבות של עובד." },
+  { title: "גבייה", description: "בודקים כמה זמן הושקע בהתאמות ובתזכורות, ומה שולם בפועל מתוך החובות שהגיע מועד הפירעון שלהם." },
 ];
 
-const stats = [
-  {
-    "value": "דק׳",
-    "label": "עד שחוזרים לליד"
-  },
-  {
-    "value": "יח׳",
-    "label": "פער במלאי"
-  },
-  {
-    "value": "₪",
-    "label": "יתרה לגבייה"
-  }
-];
+const fields = [
+  { key: "volume", label: "בקשות בחודש", min: 1, max: 10000000, step: 1 },
+  { key: "before", label: "דקות עובד לבקשה כיום", min: 0.1, max: 100000, step: "any" },
+  { key: "after", label: "דקות עובד עם סוכן", min: 0, max: 100000, step: "any" },
+  { key: "rate", label: "עלות שעת עובד (₪)", min: 0, max: 100000, step: "any" },
+] as const;
+
+const number = new Intl.NumberFormat("he-IL", { maximumFractionDigits: 1 });
+
+function WorkloadCalculator() {
+  const [inputs, setInputs] = useState<Record<typeof fields[number]["key"], string>>({ volume: "120", before: "12", after: "4", rate: "80" });
+  const valid = fields.every(field => {
+    const raw = inputs[field.key];
+    const val = Number(raw);
+    return raw.trim() !== "" && Number.isFinite(val) && val >= field.min && val <= field.max && (field.key !== "volume" || Number.isInteger(val));
+  });
+  const difference = Number(inputs.before) - Number(inputs.after);
+  const hours = Number(inputs.volume) * difference / 60;
+  const results = [
+    { value: Math.abs(hours), unit: "שע׳", label: difference < 0 ? "שעות נוספות בחודש" : "שעות שמתפנות בחודש" },
+    { value: Math.abs(difference) / Number(inputs.before) * 100, unit: "%", label: difference < 0 ? "יותר זמן עובד לבקשה" : "פחות זמן עובד לבקשה" },
+    { value: Math.abs(hours) * Number(inputs.rate), unit: "₪", label: difference < 0 ? "שווי הזמן הנוסף בחודש" : "שווי הזמן שהתפנה בחודש" },
+  ];
+  return (
+    <div className="workload-calc" aria-labelledby="calculator-title">
+      <h3 id="calculator-title">כמה שעות צוות זה אצלכם?</h3>
+      <p className="calc-intro">התחלנו עם דוגמה של הכנת הצעות מחיר. שנו את המספרים לפי העסק שלכם. בזמן עם סוכן כללו גם בדיקה ותיקונים.</p>
+      <div className="calc-inputs">
+        {fields.map(field => <label key={field.key} htmlFor={`workload-${field.key}`}>{field.label}
+          <input id={`workload-${field.key}`} type="number" inputMode={field.key === "volume" ? "numeric" : "decimal"} min={field.min} max={field.max} step={field.step} dir="ltr" value={inputs[field.key]} onChange={event => setInputs({ ...inputs, [field.key]: event.target.value })} />
+        </label>)}
+      </div>
+      <dl className="calc-results" aria-live="polite" aria-atomic="true">
+        {results.map((result, index) => <div key={index}>
+          <dt>{result.label}</dt>
+          <dd><bdi>{valid ? number.format(result.value) : "—"}</bdi>{valid && <small>{result.unit}</small>}</dd>
+        </div>)}
+      </dl>
+      <p className="calc-footnote">{valid ? "זהו אומדן לשווי שעות העבודה. חיסכון כספי בפועל תלוי בשינוי בהוצאות השכר ובעלות ההטמעה וההפעלה." : "כדי לחשב, הזינו את כל ארבעת הערכים. נדרשים לפחות בקשה אחת בחודש וזמן טיפול נוכחי גדול מאפס."}</p>
+    </div>
+  );
+}
 
 export default function ReasonsSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#72aaff] to-[#0180f5] py-14 lg:py-20">
-      {/* decorative watermarks */}
-      <img loading="lazy" decoding="async"
-        src="/assets/success/leaf1.svg"
-        alt=""
-        className="pointer-events-none absolute -right-24 top-1/3 hidden w-[420px] opacity-10 [filter:brightness(0)_invert(1)] sm:block"
-      />
-      <img loading="lazy" decoding="async"
-        src="/assets/success/leaf2.svg"
-        alt=""
-        className="pointer-events-none absolute -left-24 -top-10 hidden w-[360px] opacity-10 [filter:brightness(0)_invert(1)] sm:block"
-      />
-
-      <div className="relative mx-auto max-w-[720px] px-4 sm:px-6 lg:max-w-[860px]">
-        <h2
-          data-reveal
-          className="text-center text-[30px] font-light leading-snug tracking-[-0.6px] text-white sm:text-[34px] lg:text-[52px]"
-        >
-          איך יודעים
-          <br />
-          <span className="font-medium">מה השתפר?</span>
-        </h2>
-
-        <ul className="mx-auto mt-10 flex max-w-[620px] flex-col gap-3.5 lg:mt-12">
-          {items.map((t, i) => (
-            <li
-              key={t}
-              data-reveal
-              style={{ transitionDelay: `${i * 80}ms` }}
-              className="flex items-center justify-start gap-3 rounded-[15px] bg-white/[0.88] px-4 py-4 text-right backdrop-blur-md sm:px-5"
-            >
-              <img loading="lazy" decoding="async"
-                src="/assets/success/check.svg"
-                alt=""
-                className="size-8 shrink-0"
-              />
-              <span className="text-[18px] tracking-[-0.1px] text-[#0e2933] sm:text-[20px] lg:text-[23px]">
-                {t}
-              </span>
-            </li>
-          ))}
+    <section id="improvement" aria-labelledby="improvement-title" className="relative overflow-hidden bg-gradient-to-b from-[#6ba6fa] to-[#137cd9] px-4 py-14 sm:px-6 lg:py-20">
+      <img loading="lazy" src="/assets/success/leaf1.svg" alt="" className="pointer-events-none absolute -right-28 top-1/3 hidden w-[420px] opacity-10 sm:block" />
+      <div className="relative mx-auto max-w-[1080px]">
+        <header data-reveal className="mx-auto max-w-[700px] text-center text-[#092b43]">
+          <h2 id="improvement-title" className="text-[34px] font-light leading-tight tracking-[-1.2px] sm:text-[44px] lg:text-[54px]">איך יודעים <strong className="font-medium">מה השתפר?</strong></h2>
+          <p className="mx-auto mt-4 max-w-[630px] text-[18px] leading-[1.5] sm:text-[21px]">בוחרים משימה שחוזרת על עצמה. מודדים שבוע עבודה רגיל, ואחרי ההטמעה משווים שבוע עם היקף פניות דומה. כך רואים גם מה נהיה מהיר יותר וגם איפה הצוות עדיין נתקע.</p>
+        </header>
+        <ul className="mt-7 grid gap-3 sm:mt-9 md:grid-cols-3">
+          {measures.map(measure => <li key={measure.title} data-reveal className="rounded-[17px] border border-white/50 bg-[#f1f7ff] p-5 text-right text-[#133746] sm:p-6">
+            <h3 className="flex items-center gap-2 text-[22px] font-medium"><img src="/assets/success/check.svg" alt="" width={20} height={20} />{measure.title}</h3>
+            <p className="mt-2 text-[17px] leading-[1.45] sm:text-[18px]">{measure.description}</p>
+          </li>)}
         </ul>
-
-        {/* stats */}
-        <div className="mt-10 flex items-center justify-center gap-3 sm:gap-5 lg:mt-12 lg:gap-8">
-          {stats.map((s, i) => (
-            <div key={i} className="flex items-center gap-3 sm:gap-5 lg:gap-8">
-              {i > 0 && <span className="h-[70px] w-px bg-white/30 sm:h-[90px]" />}
-              <div
-                data-reveal
-                style={{ transitionDelay: `${i * 120}ms` }}
-                className="flex flex-col items-center gap-1"
-              >
-                <div className="relative flex h-[66px] w-[68px] items-center justify-center sm:h-[82px] sm:w-[100px]">
-                  <img loading="lazy" decoding="async"
-                    src="/assets/reasons/badge.svg"
-                    alt=""
-                    className="absolute inset-0 h-full w-full"
-                  />
-                  <span className="relative bg-gradient-to-br from-white to-[#c9c9c9] bg-clip-text text-[36px] font-medium tracking-[-1.4px] text-transparent sm:text-[44px] lg:text-[54px]">
-                    {s.value}
-                  </span>
-                </div>
-                <span className="text-center text-[15px] font-light tracking-[-0.6px] text-white sm:text-[23px] lg:text-[26px]">
-                  {s.label}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <p className="mx-auto my-6 max-w-[720px] text-center text-[18px] font-medium leading-[1.5] text-[#082844] sm:my-8 sm:text-[21px]">שוקלים גיוס או צמצום תקן? בודקים כמה שעות התפנו לאורך זמן, כולל בימי עומס, ואילו משימות עדיין מחייבות איש צוות.</p>
+        <WorkloadCalculator />
       </div>
     </section>
   );

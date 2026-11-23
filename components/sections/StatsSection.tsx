@@ -1,81 +1,27 @@
 import CountUp from "@/components/CountUp";
 import StatsVideoCard from "@/components/sections/StatsVideoCard";
 
-const rightStats = [
-  { value: "200+", label: "פרויקטים שביצענו" },
-];
-const leftStats = [
-  { value: "18", label: "אנשי צוות בדיפלוי" },
-];
-
-function StatCard({
-  value,
-  label,
-  delay = 0,
-}: {
-  value: string;
-  label: string;
-  delay?: number;
-}) {
-  return (
-    <div
-      data-reveal
-      style={{ transitionDelay: `${delay}ms` }}
-      className="flex h-[174px] w-full flex-col items-center justify-center gap-1 rounded-[21px] bg-white px-8 text-center shadow-[0_0_5px_rgba(183,183,183,0.25)]"
-    >
-      <p
-        dir="ltr"
-        className="bg-gradient-to-t from-[#0180f5] to-[#72aaff] bg-clip-text text-[44px] font-medium tracking-[-1.4px] text-transparent lg:text-[48px]"
-      >
-        <CountUp value={value} />
-      </p>
-      {/* constrained width so every label wraps to exactly two lines */}
-      <p className="mx-auto max-w-[150px] whitespace-pre-line text-[19px] font-medium leading-snug text-[#0e2341]">
-        {label}
-      </p>
-    </div>
-  );
-}
-
 export default function StatsSection() {
   return (
-    <section className="bg-white py-14 lg:py-24">
-      <div className="mx-auto max-w-[1320px] px-6">
-        <h2
-          data-reveal
-          className="mx-auto max-w-[600px] text-center text-[30px] font-light leading-tight tracking-[-1.4px] text-[#0e2a33] sm:text-[36px] lg:text-[52px]"
-        >
-          האנשים שמאחורי המערכות{" "}
-          <span className="font-medium">של דיפלוי</span>
-        </h2>
-
-        <div className="mt-14 flex flex-col items-center justify-center gap-6 lg:flex-row lg:gap-0">
-          {/* right stats (first in RTL) — sit behind the video card */}
-          <div className="relative z-0 flex w-full max-w-[290px] flex-col gap-4">
-            {rightStats.map((s, i) => (
-              <StatCard key={s.value} {...s} delay={i * 120} />
-            ))}
+    <section id="clients-film" aria-labelledby="clients-film-title" className="bg-white px-4 pb-14 sm:pb-20">
+      <div className="relative mx-auto max-w-[1354px] overflow-hidden rounded-[28px] bg-[#0b242d] px-5 py-8 text-white sm:px-10 sm:py-12 lg:px-16 lg:py-16">
+        <img src="/assets/success/leaf1.svg" alt="" loading="lazy" className="pointer-events-none absolute -bottom-32 -right-32 w-[460px] opacity-10" />
+        <div className="relative mx-auto grid max-w-[1180px] items-center gap-7 lg:grid-cols-[.85fr_1.6fr] lg:gap-14">
+          <div data-reveal>
+            <h2 id="clients-film-title" className="text-[34px] font-light leading-[1.12] tracking-[-1.3px] sm:text-[46px] lg:text-[54px]">
+              איך זה לעבוד<br /><strong className="font-medium text-[#c3e3ff]">עם דיפלוי?</strong>
+            </h2>
+            <p className="mt-4 max-w-[34ch] text-[18px] leading-[1.5] text-[#d6e4e7] sm:text-[21px]">הלקוחות שלנו מספרים על העבודה המשותפת, במילים שלהם.</p>
+            <dl className="mt-6 flex gap-6 border-t border-white/20 pt-5 sm:gap-9 lg:mt-8">
+              {[["200+", "פרויקטים שביצענו"], ["18", "אנשי צוות בדיפלוי"]].map(([value, label]) => (
+                <div key={label} className="flex flex-col-reverse gap-1">
+                  <dt className="text-[15px] text-[#e0eaf0] sm:text-[17px]">{label}</dt>
+                  <dd dir="ltr" className="text-right text-[33px] font-medium leading-none text-[#a5d6ff] sm:text-[40px]"><CountUp value={value} /></dd>
+                </div>
+              ))}
+            </dl>
           </div>
-
-          <div data-reveal className="relative z-20 w-full max-w-[780px] lg:-mx-10">
-            <StatsVideoCard />
-          </div>
-
-          {/* left stats — sit behind the video card */}
-          <div className="relative z-0 flex w-full max-w-[290px] flex-col gap-4">
-            {leftStats.map((s, i) => (
-              <StatCard key={s.value} {...s} delay={i * 120} />
-            ))}
-          </div>
-        </div>
-
-        <div data-reveal className="mt-12 flex justify-center">
-          <a
-            href="#contact"
-            className="rounded-[17px] bg-gradient-to-t from-[#0180f5] to-[#72aaff] px-10 py-4 text-[20px] font-medium text-white shadow-[0_12px_30px_-10px_rgba(1,128,245,0.6)] transition-transform hover:-translate-y-0.5 lg:text-[22px]"
-          >
-            לתיאום שיחת מיפוי
-          </a>
+          <div data-reveal className="min-w-0"><StatsVideoCard /></div>
         </div>
       </div>
     </section>
