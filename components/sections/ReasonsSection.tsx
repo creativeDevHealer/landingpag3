@@ -53,20 +53,21 @@ function WorkloadCalculator() {
 
 export default function ReasonsSection() {
   return (
-    <section id="improvement" aria-labelledby="improvement-title" className="relative overflow-hidden bg-gradient-to-b from-[#6ba6fa] to-[#137cd9] px-4 py-14 sm:px-6 lg:py-20">
-      <img loading="lazy" src="/assets/success/leaf1.svg" alt="" className="pointer-events-none absolute -right-28 top-1/3 hidden w-[420px] opacity-10 sm:block" />
-      <div className="relative mx-auto max-w-[1080px]">
-        <header data-reveal className="mx-auto max-w-[700px] text-center text-[#092b43]">
-          <h2 id="improvement-title" className="text-[34px] font-light leading-tight tracking-[-1.2px] sm:text-[44px] lg:text-[54px]">איך יודעים <strong className="font-medium">מה השתפר?</strong></h2>
-          <p className="mx-auto mt-4 max-w-[630px] text-[18px] leading-[1.5] sm:text-[21px]">בוחרים משימה שחוזרת על עצמה. מודדים שבוע עבודה רגיל, ואחרי ההטמעה משווים שבוע עם היקף פניות דומה. כך רואים גם מה נהיה מהיר יותר וגם איפה הצוות עדיין נתקע.</p>
-        </header>
-        <ul className="mt-7 grid gap-3 sm:mt-9 md:grid-cols-3">
-          {measures.map(measure => <li key={measure.title} data-reveal className="rounded-[17px] border border-white/50 bg-[#f1f7ff] p-5 text-right text-[#133746] sm:p-6">
-            <h3 className="flex items-center gap-2 text-[22px] font-medium"><img src="/assets/success/check.svg" alt="" width={20} height={20} />{measure.title}</h3>
-            <p className="mt-2 text-[17px] leading-[1.45] sm:text-[18px]">{measure.description}</p>
-          </li>)}
-        </ul>
-        <p className="mx-auto my-6 max-w-[720px] text-center text-[18px] font-medium leading-[1.5] text-[#082844] sm:my-8 sm:text-[21px]">שוקלים גיוס או צמצום תקן? בודקים כמה שעות התפנו לאורך זמן, כולל בימי עומס, ואילו משימות עדיין מחייבות איש צוות.</p>
+    <section id="improvement" aria-labelledby="improvement-title" className="improvement-section">
+      <div className="improvement-layout">
+        <div className="improvement-method">
+          <header data-reveal>
+            <h2 id="improvement-title">איך יודעים <strong>מה השתפר?</strong></h2>
+            <p>בוחרים משימה שחוזרת על עצמה. מודדים שבוע עבודה רגיל, ואחרי ההטמעה משווים שבוע עם היקף פניות דומה.</p>
+          </header>
+          <dl className="improvement-measures">
+            {measures.map(measure => <div key={measure.title} data-reveal>
+              <dt>{measure.title}</dt>
+              <dd>{measure.description}</dd>
+            </div>)}
+          </dl>
+          <p className="staffing-note"><strong>לפני החלטה על גיוס או צמצום תקן,</strong> בודקים כמה שעות התפנו גם בימי עומס ומה עדיין מחייב איש צוות.</p>
+        </div>
         <WorkloadCalculator />
       </div>
     </section>
