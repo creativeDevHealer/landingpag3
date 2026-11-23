@@ -23,8 +23,9 @@ const discovery = localFont({
   fallback: ["Assistant", "sans-serif"],
 });
 
-const title = "דיפלוי | לטפל ביותר לקוחות עם אותו צוות";
-const description = "אנחנו מחברים בין הכלים של העסק ומפתחים סוכני AI למעקב אחרי לידים, הזמנות ותשלומים. בשיחת מיפוי נבחר תהליך אחד ונגדיר איך מודדים חיסכון. לא חסכנו לכם זמן או כסף? לא שילמתם.";
+const title = "דיפלוי | לסגור יותר עסקאות ולחסוך שעות עבודה";
+const description = "אנחנו בונים ומטמיעים סוכני AI לפי תהליכי העבודה שלכם. הם חוזרים ללידים, מכינים הצעות מחיר ועוקבים אחרי הגבייה. לא חסכנו לכם זמן או כסף? לא שילמתם.";
+const shareImage = "/assets/brand/business-sales-and-time.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://business.dply.co"),
@@ -32,8 +33,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   icons: { icon: "/assets/brand/deploy-icon.svg" },
   openGraph: { type: "website", locale: "he_IL", url: "/", siteName: "Deploy", title, description,
-    images: [{ url: "/assets/brand/business-outcomes.jpg", width: 1200, height: 630, alt: "דיפלוי – לטפל ביותר לקוחות עם אותו צוות" }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/assets/brand/business-outcomes.jpg"] },
+    images: [{ url: shareImage, width: 1200, height: 630, alt: title }] },
+  twitter: { card: "summary_large_image", title, description, images: [shareImage] },
 };
 
 export default function RootLayout({

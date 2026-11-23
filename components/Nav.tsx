@@ -7,7 +7,7 @@ export default function Nav() {
         {/* Logo (right side in RTL) */}
         <a
           href="#"
-          className="relative block h-[42px] w-[115px] sm:w-[160px] md:w-[194px]"
+          className="relative block h-[42px] w-[clamp(112px,38vw,150px)] sm:w-[160px] md:w-[194px]"
         >
           <Image
             src="/assets/brand/deploy-logo.svg"

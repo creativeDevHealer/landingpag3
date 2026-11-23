@@ -58,16 +58,16 @@ export default function Hero() {
       />
 
       {/* content */}
-      <div className="relative z-20 mx-auto flex min-h-[560px] max-w-[820px] flex-col items-center justify-center px-6 pb-28 pt-40 text-center sm:min-h-[640px] sm:px-8 sm:pb-36 sm:pt-48 lg:min-h-[650px] lg:justify-start lg:px-6 lg:pb-28 lg:pt-36">
-        <h1 className="flex w-full flex-col items-center gap-1.5 text-[clamp(24px,7.8vw,38px)] font-light leading-tight tracking-[-1px] text-white sm:text-[48px] sm:tracking-[-1px] lg:text-[62px] lg:tracking-[-1.68px]">
-          <span className="px-1">לטפל ביותר לקוחות</span>
+      <div className="relative z-20 mx-auto flex min-h-[590px] max-w-[820px] flex-col items-center justify-center px-4 pb-24 pt-32 text-center sm:min-h-[640px] sm:px-8 sm:pb-36 sm:pt-48 lg:min-h-[650px] lg:justify-start lg:px-6 lg:pb-28 lg:pt-36">
+        <h1 className="flex w-full flex-col items-center gap-2 text-[clamp(32px,11vw,52px)] font-light leading-[1.12] tracking-[-0.035em] text-white sm:text-[52px] lg:text-[68px]">
+          <span>לסגור יותר עסקאות</span>
           <span className="rounded-[10px] bg-[#e2f2ff] px-3 pb-1.5 pt-0.5 font-medium text-[#0e2a33] sm:px-4">
-            עם אותו צוות.
+            ולחסוך שעות עבודה.
           </span>
         </h1>
 
-        <p className="mt-7 text-balance max-w-[520px] text-[18px] font-light leading-7 tracking-[-0.54px] text-white/75 sm:text-[20px] lg:max-w-[580px] lg:text-[22px] lg:leading-8">
-          כמה זמן הולך על העתקת פניות מהוואטסאפ ל־CRM ועל תזכורות תשלום? אנחנו מחברים בין הכלים שלכם ומפתחים סוכני AI שיעשו את המעקב בשבילכם.
+        <p className="mt-6 max-w-[36ch] text-balance text-[19px] font-light leading-[1.45] tracking-[-0.025em] text-white/85 sm:max-w-[50ch] sm:text-[20px] lg:text-[22px]">
+          אנחנו בונים ומטמיעים סוכני AI לפי תהליכי העבודה שלכם. הם חוזרים ללידים, מכינים הצעות מחיר ועוקבים אחרי הגבייה.
         </p>
 
         <p className="mt-5 rounded-full border border-[#72aaff]/55 px-5 py-2.5 text-[17px] text-white sm:px-7 sm:text-[20px]">
@@ -76,7 +76,7 @@ export default function Hero() {
 
         <a
           href="#contact"
-          className="mt-9 rounded-xl bg-gradient-to-t from-[#0180f5] to-[#72aaff] px-10 py-4 text-[20px] font-medium text-white shadow-[0_10px_30px_-8px_rgba(1,128,245,0.6)] transition-transform hover:-translate-y-0.5 lg:text-[22px]"
+          className="mt-9 w-full max-w-[300px] rounded-xl bg-gradient-to-t from-[#0180f5] to-[#72aaff] px-10 py-4 text-[20px] font-medium text-white shadow-[0_10px_30px_-8px_rgba(1,128,245,0.6)] transition-transform hover:-translate-y-0.5 sm:w-auto lg:text-[22px]"
         >
           לתיאום שיחת מיפוי
         </a>
