@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 
-const processes = ["מכירות ומעקב אחרי לידים", "מלאי ותפעול", "כספים וגבייה", "הנהלת חשבונות", "ניהול לקוחות ו־CRM", "שירות וקליטת לקוח", "תהליך אחר"];
+const processes = ["מכירות ומעקב אחרי לידים", "מלאי ותפעול", "כספים וגבייה", "הנהלת חשבונות", "ניהול לקוחות ו־CRM", "שירות וקליטת לקוח", "ניהול ורווחיות", "תהליך אחר"];
 const budgets = ["עד 30,000 ₪", "30,000–80,000 ₪", "מעל 80,000 ₪", "עוד לא החלטנו"];
 const initial = { name: "", phone: "", email: "", message: "", build: "", budget: "" };
 type Answers = typeof initial;
@@ -117,15 +117,15 @@ export default function ContactSection() {
         <div data-reveal className="lead-box w-full min-w-0 max-w-[760px] rounded-[28px] bg-white p-6 shadow-[0_30px_80px_-30px_rgba(13,38,76,0.25)] ring-1 ring-[#eef2f8] sm:p-8 lg:p-12">
           {status === "success" ? <div role="status" className="step-in"><h3 ref={formTitle} tabIndex={-1}>הפרטים שלכם אצלנו.</h3><p>תודה שפניתם. נחזור אליכם לתאם שיחה על התהליך שבחרתם.</p></div> :
           <form key={step} className="step-in" onSubmit={submit} noValidate={step === 1}>
-            <div className="step-title"><h3 ref={formTitle} tabIndex={-1}>{step === 1 ? "בואו נמצא איפה אפשר לחסוך זמן" : "איזה תהליך מעכב את הצוות?"}</h3><span>שלב {step} מתוך 2</span></div>
-            {step === 1 && <p className="step-intro">בשיחת המיפוי נעבור על תהליך אחד מהיום־יום שלכם, נזהה איפה הוא נתקע ונבחר יחד מה לשנות קודם.</p>}
+            <div className="step-title"><h3 ref={formTitle} tabIndex={-1}>{step === 1 ? "מה תרצו לקדם בעסק?" : "איפה תרצו להתחיל?"}</h3><span>שלב {step} מתוך 2</span></div>
+            {step === 1 && <p className="step-intro">בשיחת המיפוי נבחר יעד אחד שחשוב לכם, נעבור על דוגמה מהעסק ונציע צעד ראשון.</p>}
             {step === 1 ? <div className="contact-fields">
               {fields.map(({ key,label,type,auto }) => <div key={key}><label htmlFor={`lead-${key}`}>{label}</label>
                 <input id={`lead-${key}`} name={key} type={type} autoComplete={auto} required={key !== "email"} value={data[key]} onChange={e => edit(key,e.target.value)} dir={key === "name" ? "rtl" : "ltr"} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `error-${key}` : undefined} />
                 {errors[key] && <small id={`error-${key}`} role="alert">{errors[key]}</small>}
               </div>)}
             </div> : <>
-              <Options name="process" title="איזה תהליך תרצו למפות?" choices={processes} value={data.build} onChange={v => edit("build",v)} />
+              <Options name="process" title="באיזה תחום תרצו להתמקד?" choices={processes} value={data.build} onChange={v => edit("build",v)} />
               {data.build === "תהליך אחר" && <label className="other-process">מהו התהליך? (רשות)<input maxLength={500} value={data.message} onChange={e => edit("message",e.target.value)} /></label>}
               <Options name="budget" title="יש תקציב משוער?" choices={budgets} value={data.budget} onChange={v => edit("budget",v)} />
             </>}

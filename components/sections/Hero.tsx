@@ -60,14 +60,14 @@ export default function Hero() {
       {/* content */}
       <div className="relative z-20 mx-auto flex min-h-[590px] max-w-[820px] flex-col items-center justify-center px-4 pb-24 pt-32 text-center sm:min-h-[640px] sm:px-8 sm:pb-36 sm:pt-48 lg:min-h-[650px] lg:justify-start lg:px-6 lg:pb-28 lg:pt-36">
         <h1 className="flex w-full flex-col items-center gap-2 text-[clamp(32px,11vw,52px)] font-light leading-[1.12] tracking-[-0.035em] text-white sm:text-[52px] lg:text-[68px]">
-          <span>לסגור יותר עסקאות</span>
+          <span>איפה העסק שלכם</span>
           <span className="rounded-[10px] bg-[#e2f2ff] px-3 pb-1.5 pt-0.5 font-medium text-[#0e2a33] sm:px-4">
-            ולחסוך שעות עבודה.
+            יכול לצמוח?
           </span>
         </h1>
 
         <p className="mt-6 max-w-[36ch] text-balance text-[19px] font-light leading-[1.45] tracking-[-0.025em] text-white/85 sm:max-w-[50ch] sm:text-[20px] lg:text-[22px]">
-          אנחנו בונים ומטמיעים סוכני AI לפי תהליכי העבודה שלכם. הם חוזרים ללידים, מכינים הצעות מחיר ועוקבים אחרי הגבייה.
+          להגדיל את המחזור, לשפר את הרווחיות או לגבות בזמן. אנחנו מתאימים AI ופיתוח טכנולוגי למה שהעסק שלכם צריך, יחד עם הצוות שעושה את העבודה.
         </p>
 
         <p className="mt-5 rounded-full border border-[#72aaff]/55 px-5 py-2.5 text-[17px] text-white sm:px-7 sm:text-[20px]">

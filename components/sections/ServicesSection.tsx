@@ -1,28 +1,28 @@
 const services = [
   {
     icon: "web",
-    title: "ניהול לקוחות ו־CRM",
-    subtitle: "כל שיחה, הצעה ומשימת המשך בכרטיס לקוח אחד.",
+    title: "מכירות ו־CRM",
+    subtitle: "רואים איזו הצעה פתוחה ומה הצעד הבא מול הלקוח.",
   },
   {
     icon: "app",
-    title: "קליטת לקוחות",
-    subtitle: "חתימה על הסכם פותחת תיק לקוח ומשימות לצוות.",
+    title: "תפעול וקליטת לקוחות",
+    subtitle: "כשהסכם נחתם, הצוות מקבל את פרטי העסקה ויכול להתחיל לעבוד.",
   },
   {
     icon: "uxui",
-    title: "ניהול העסק",
-    subtitle: "מכירות, עומס צוות וחובות פתוחים בדוח אחד.",
+    title: "הנהלה ורווחיות",
+    subtitle: "משווים הכנסות לעלות הביצוע ורואים אילו פרויקטים רווחיים.",
   },
   {
     icon: "ai",
-    title: "הנהלת חשבונות",
-    subtitle: "סוכן קורא חשבוניות ספקים ומסמן מסמכים חסרים לבדיקה.",
+    title: "כספים וגבייה",
+    subtitle: "מחברים חשבוניות לתקבולים ורואים אילו תשלומים מתעכבים.",
   },
   {
     icon: "mvp",
     title: "שירות לקוחות",
-    subtitle: "הסוכן מוצא את היסטוריית הפנייה ומכין לנציג תשובה.",
+    subtitle: "הנציג רואה מה הובטח ללקוח וממשיך מהמקום שבו נעצר הטיפול.",
   },
   {
     icon: "spec",
@@ -39,9 +39,9 @@ export default function ServicesSection() {
           data-reveal
           className="text-center text-[32px] font-light leading-tight tracking-[-0.6px] text-[#0e2933] lg:text-[52px]"
         >
-          איפה AI יכול לעזור
+          מה תרצו לקדם
           <br />
-          <span className="font-medium">לצוות שלכם?</span>
+          <span className="font-medium">במחלקה שלכם?</span>
         </h2>
 
         <div className="mt-14 grid grid-cols-2 gap-5 md:grid-cols-3">

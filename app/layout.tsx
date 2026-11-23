@@ -23,9 +23,9 @@ const discovery = localFont({
   fallback: ["Assistant", "sans-serif"],
 });
 
-const title = "דיפלוי | לסגור יותר עסקאות ולחסוך שעות עבודה";
-const description = "אנחנו בונים ומטמיעים סוכני AI לפי תהליכי העבודה שלכם. הם חוזרים ללידים, מכינים הצעות מחיר ועוקבים אחרי הגבייה. לא חסכנו לכם זמן או כסף? לא שילמתם.";
-const shareImage = "/assets/brand/business-sales-and-time.jpg";
+const title = "דיפלוי | AI ופיתוח טכנולוגי בהתאמה לעסק שלכם";
+const description = "פתרונות בהתאמה למכירות, לשירות, לתפעול ולכספים. בשיחת מיפוי נבחר מה לקדם בעסק שלכם ואיך למדוד את השינוי במחזור, ברווחיות, בתזרים או ביעילות הצוות.";
+const shareImage = "/assets/brand/business-tailored-growth.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://business.dply.co"),

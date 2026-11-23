@@ -1,14 +1,14 @@
 type Coverage = "included" | "byOffer" | "absent";
 
 const rows: { label: string; today: Coverage; agency: Coverage }[] = [
-  { label: "תשלום לפי חיסכון", today: "absent", agency: "byOffer" },
+  { label: "התחייבות לחיסכון בזמן או בכסף", today: "absent", agency: "byOffer" },
   { label: "עבודה בכלים הקיימים", today: "included", agency: "byOffer" },
   { label: "פיתוח בהתאמה אישית", today: "absent", agency: "included" },
-  { label: "הטמעת סוכני AI", today: "absent", agency: "byOffer" },
-  { label: "מעקב אוטומטי אחרי לידים", today: "absent", agency: "byOffer" },
-  { label: "מענה אוטומטי ללקוחות", today: "absent", agency: "byOffer" },
-  { label: "התאמת תקבולים אוטומטית", today: "absent", agency: "byOffer" },
-  { label: "מדידת חיסכון לפני ואחרי", today: "byOffer", agency: "byOffer" },
+  { label: "שילוב AI לפי הצורך", today: "absent", agency: "byOffer" },
+  { label: "חיבור בין מחלקות", today: "absent", agency: "byOffer" },
+  { label: "הדרכת הצוות בהטמעה", today: "absent", agency: "byOffer" },
+  { label: "הגדרת יעד עסקי עם המחלקה", today: "byOffer", agency: "byOffer" },
+  { label: "השוואת תוצאות לפני ואחרי", today: "byOffer", agency: "byOffer" },
 ];
 
 const marks = {
@@ -34,7 +34,7 @@ export default function ComparisonSection() {
           <h2 id="comparison-title" className="text-[34px] font-light leading-[1.13] tracking-[-1.3px] text-[#0e2a33] sm:text-[44px] lg:text-[54px]">
             מה משתנה כשעובדים <strong className="font-medium">עם דיפלוי?</strong>
           </h2>
-          <p className="comparison-promise">לא חסכנו לכם זמן או כסף? <strong>לא שילמתם.</strong></p>
+          <p className="comparison-promise">מגדירים את היעד יחד ובוחרים איך למדוד את השינוי.</p>
         </header>
         <div className="workflow-table-wrap">
           <table className="workflow-table" id="workflow-table">
