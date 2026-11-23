@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 
-const processes = ["מכירות ומעקב אחרי לידים", "מלאי ותפעול", "כספים וגבייה", "תהליך אחר"];
+const processes = ["מכירות ומעקב אחרי לידים", "מלאי ותפעול", "כספים וגבייה", "הנהלת חשבונות", "ניהול לקוחות ו־CRM", "שירות וקליטת לקוח", "תהליך אחר"];
 const budgets = ["עד 30,000 ₪", "30,000–80,000 ₪", "מעל 80,000 ₪", "עוד לא החלטנו"];
 const initial = { name: "", phone: "", email: "", message: "", build: "", budget: "" };
 type Answers = typeof initial;

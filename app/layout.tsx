@@ -24,7 +24,7 @@ const discovery = localFont({
 });
 
 const title = "דיפלוי | פיתוח מערכות והטמעת סוכני AI לעסקים";
-const description = "דיפלוי בונה מערכות לעסקים ומטמיעה סוכני AI במכירות, בתפעול ובגבייה. בשיחת מיפוי בוחרים תהליך אחד ואת הצעד הבא.";
+const description = "דיפלוי בונה מערכות מותאמות לעסק ומשלבת סוכני AI במכירות, בתפעול ובכספים. מגדירים מראש איך נמדוד את החיסכון. לא חסכנו לכם זמן או כסף? לא שילמתם.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://business.dply.co"),

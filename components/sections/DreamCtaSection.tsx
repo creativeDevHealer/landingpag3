@@ -13,10 +13,10 @@ export default function DreamCtaSection() {
         {/* text — left side in RTL */}
         <div data-reveal className="relative z-10 max-w-[470px] px-6 pt-8 text-right text-white sm:px-8 sm:pt-10 lg:absolute lg:left-[64px] lg:top-1/2 lg:max-w-[440px] lg:-translate-y-1/2 lg:px-0 lg:pt-0">
           <h2 className="text-[32px] font-medium leading-tight tracking-[-1px] lg:text-[42px]">
-            הסוכן צריך להכיר את העבודה שלכם.
+            איך נראית הזמנה אחת אצלכם?
           </h2>
           <p className="mt-4 text-[18px] leading-[1.9] tracking-[-0.3px] text-white/85 lg:text-[20px]">
-            יושבים עם מי שמטפל בהזמנות, במכירות או בגבייה. יחד בוחרים משימה אחת, מראים לסוכן איך היא נעשית ובודקים את התוצאה עם הצוות.
+            נעקוב איתכם אחרי הזמנה מרגע המכירה ועד התשלום. נראה איפה עובד מעתיק מידע, למי הוא מחכה ואיפה מערכת מותאמת עם AI יכולה לקצר את הדרך.
           </p>
         </div>
 

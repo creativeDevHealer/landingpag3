@@ -7,18 +7,18 @@ type Card = {
 const cards: Card[] = [
   {
     graphic: "/assets/model/graphic-1.svg",
-    title: "מכירות · הכנה לשיחת המשך",
-    desc: "הסוכן קורא את ההתכתבות, מסכם מה הלקוח ביקש ופותח משימת מעקב. איש המכירות מגיע לשיחה עם כל הפרטים.",
+    title: "מכירות · להגדיל את מחזור המכירות",
+    desc: "ליד נכנס ל־CRM, הסוכן מכין הצעה ופותח מעקב. איש המכירות רואה אילו הצעות מחכות לתשובה ויכול לחזור ללקוח בזמן כדי לסגור עסקה.",
   },
   {
     graphic: "/assets/model/graphic-3.png",
-    title: "תפעול · מה חסר להזמנה?",
-    desc: "הסוכן קורא את ההזמנה ומשווה אותה למלאי. המחסן מקבל רשימת ליקוט ורואה מיד אילו פריטים חסרים.",
+    title: "תפעול · יותר לקוחות באותו צוות",
+    desc: "הזמנה מאושרת פותחת משימות למחסן ולשירות. הסוכן בודק מה חסר ומעדכן את האחראי. כך הצוות יכול לטפל ביותר לקוחות בלי לתאם כל שלב ידנית.",
   },
   {
     graphic: "/assets/model/graphic-2.png",
-    title: "גבייה · למי שולחים תזכורת?",
-    desc: "הסוכן מצליב חשבוניות עם תשלומים שנקלטו ומכין תזכורות על יתרות פתוחות. מנהלת החשבונות מחליטה מה לשלוח.",
+    title: "גבייה · פחות מרדף אחרי תשלומים",
+    desc: "המערכת מרכזת חשבוניות ותשלומים. הסוכן מתאים תקבולים ומכין תזכורות לאישור. בכל בוקר ברור מי כבר שילם ולמי צריך לחזור.",
   },
 ];
 
@@ -59,10 +59,10 @@ export default function ModelSection() {
           className="mx-auto flex max-w-[760px] flex-col items-center gap-2 text-center"
         >
           <span className="rounded-[12px] bg-[#c3e3ff] px-6 py-2.5 text-[32px] font-medium leading-none tracking-[-1.2px] text-[#0e2a33] sm:rounded-[14px] sm:px-8 sm:py-3 sm:text-[38px] lg:rounded-[16px] lg:px-10 lg:py-3.5 lg:text-[52px]">
-            סוכני AI בעבודה
+            המערכת שלכם בפעולה
           </span>
           <h2 className="text-[30px] font-light leading-tight tracking-[-1.2px] text-[#0e2a33] sm:text-[34px] lg:text-[50px]">
-            איזו משימה הייתם מעבירים לסוכן?
+            מה משתפר ביום העבודה?
           </h2>
         </div>
 
