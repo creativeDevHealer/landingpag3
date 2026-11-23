@@ -7,25 +7,25 @@ const steps = [
     n: "01",
     img: "/assets/process/step1.png",
     title: "ממפים תהליך אחד",
-    desc: "מסתכלים על דוגמה מהעסק ומזהים איזו פעולה הצוות עושה שוב ושוב.",
+    desc: "עוברים עם הצוות על משימה שחוזרת בעסק ובוחרים איפה סוכן AI יוכל לעזור.",
   },
   {
     n: "02",
     img: "/assets/process/step2.svg",
-    title: "בוחרים את הצעד הבא",
-    desc: "בודקים מה אפשר לשפר בכלים הקיימים ומה מצדיק פיתוח.",
+    title: "מגדירים לסוכן תפקיד",
+    desc: "קובעים באילו נתונים הסוכן ישתמש, מה הוא יבצע בעצמו ומה יעבור לאישור.",
   },
   {
     n: "03",
     img: "/assets/process/step3.png",
-    title: "בונים ומחברים",
-    desc: "מחברים את המערכות ובודקים תרחיש עבודה שלם.",
+    title: "בונים את המערכת ומחברים את הסוכן",
+    desc: "מפתחים את מה שחסר ומחברים את הסוכן לכלים שהצוות עובד בהם היום.",
   },
   {
     n: "04",
     img: "/assets/process/step4.png",
-    title: "מפעילים עם הצוות",
-    desc: "הצוות מתנסה בתהליך החדש. עוברים יחד על מה שדורש התאמה.",
+    title: "מטמיעים עם הצוות",
+    desc: "בודקים יחד על דוגמאות מהעסק, מכוונים את הסוכן ומדריכים את מי שיעבוד איתו.",
   },
 ];
 
@@ -148,7 +148,7 @@ export default function ProcessSection() {
         <h2 className="text-center text-[34px] font-light leading-tight tracking-[-0.6px] text-[#0e2933] lg:text-[56px]">
           מהשיחה הראשונה
           <br />
-          <span className="font-medium">עד שהצוות עובד עם המערכת</span>
+          <span className="font-medium">עד שהסוכן עובד אצלכם</span>
         </h2>
 
         <div ref={timelineRef} className="relative mt-10 lg:mt-16">

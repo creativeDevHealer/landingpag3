@@ -19,9 +19,9 @@ const generic = [
 ];
 
 const deploy = [
-  "כמה צוותים וכלים מעורבים",
-  "עדכון עובר בין המערכות",
-  "מה שחשוב לצוות שלכם"
+  "המשימה עוברת בין כלים",
+  "הסוכן קורא ומעדכן",
+  "מה בוצע ומה דורש אישור"
 ];
 
 // Plain (white-panel) column: header + bottom-aligned rows with full-width separators.
@@ -64,10 +64,10 @@ export default function ComparisonSection() {
           <h2 data-reveal className="text-[30px] font-light leading-tight tracking-[-1.44px] text-[#0e2a33] sm:text-[34px] lg:text-[52px]">
             מוצר מדף, עבודה ידנית או
             <br />
-            <span className="font-medium">מערכת מותאמת אישית?</span>
+            <span className="font-medium">מערכת עם סוכן AI?</span>
           </h2>
           <p data-reveal className="text-[20px] leading-7 tracking-[-0.54px] text-[#6e7f85] lg:text-[22px]">
-            לפעמים גיליון מספיק. כשכמה אנשים צריכים לעדכן את אותו פרט, כדאי לבדוק חיבור בין הכלים.
+            כשמשימה דורשת לקרוא בקשה, לבדוק נתונים ולפעול בכמה מערכות, אפשר להטמיע סוכן שיעשה את הרצף הזה.
           </p>
         </div>
 

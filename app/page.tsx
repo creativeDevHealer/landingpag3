@@ -1,6 +1,5 @@
 import Hero from "@/components/sections/Hero";
 // import DevToolsSection from "@/components/sections/DevToolsSection";
-import TopMarquee from "@/components/sections/TopMarquee";
 import SuccessStories from "@/components/sections/SuccessStories";
 import ModelSection from "@/components/sections/ModelSection";
 import LogosSection from "@/components/sections/LogosSection";
@@ -25,10 +24,7 @@ export default function Home() {
     <main className="relative w-full overflow-x-hidden">
       <a href="#examples" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:right-2 focus:z-50 focus:bg-white focus:p-3">דילוג לדוגמאות</a>
       <Hero />
-      {/* White page region begins right after the hero. The marquee straddles
-          the hero's dark bottom edge, then DevTools and the rest sit on white. */}
       <div className="relative bg-white">
-        <TopMarquee />
         {/* <DevToolsSection /> */}
         <LogosSection />
         <ModelSection />

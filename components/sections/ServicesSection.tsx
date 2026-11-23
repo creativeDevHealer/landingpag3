@@ -1,28 +1,28 @@
 const services = [
   {
     icon: "web",
-    title: "לוח בקרה",
-    subtitle: "למנהלים",
+    title: "מערכות ניהול",
+    subtitle: "בהתאמה לעסק",
   },
   {
     icon: "app",
-    title: "אפליקציות שטח",
-    subtitle: "לצוותים",
+    title: "מערכות סוכנים",
+    subtitle: "לתהליכים מרובי שלבים",
   },
   {
     icon: "uxui",
-    title: "מערכת CRM",
-    subtitle: "מותאמת אישית",
+    title: "סוכני מכירות",
+    subtitle: "בתוך ה־CRM",
   },
   {
     icon: "ai",
     title: "סוכני AI",
-    subtitle: "פנימיים",
+    subtitle: "למסמכים והזמנות",
   },
   {
     icon: "mvp",
-    title: "בוטים חכמים",
-    subtitle: "לשירות לקוחות",
+    title: "סוכני שירות",
+    subtitle: "למענה וניתוב פניות",
   },
   {
     icon: "spec",
@@ -39,9 +39,9 @@ export default function ServicesSection() {
           data-reveal
           className="text-center text-[32px] font-light leading-tight tracking-[-0.6px] text-[#0e2933] lg:text-[52px]"
         >
-          מה אפשר לחבר
+          פתרונות AI לעסקים
           <br />
-          <span className="font-medium">ומה אפשר לבנות?</span>
+          <span className="font-medium">מה בונים ומטמיעים אצלכם?</span>
         </h2>
 
         <div className="mt-14 grid grid-cols-2 gap-5 md:grid-cols-3">

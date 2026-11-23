@@ -7,18 +7,18 @@ type Card = {
 const cards: Card[] = [
   {
     graphic: "/assets/model/graphic-1.svg",
-    title: "מכירות · מי חוזר לליד?",
-    desc: "פנייה שמגיעה מהאתר נכנסת לכרטיס לקוח, עם שם האחראי ותזכורת לחזור אליו.",
+    title: "מכירות · הכנה לשיחת המשך",
+    desc: "הסוכן קורא את ההתכתבות, מסכם מה הלקוח ביקש ופותח משימת מעקב. איש המכירות מגיע לשיחה עם כל הפרטים.",
   },
   {
     graphic: "/assets/model/graphic-3.png",
-    title: "מלאי ותפעול · מה נשאר במחסן?",
-    desc: "מכירה בקופה מעדכנת את המלאי. במחסן רואים מה ללקט ומתי להזמין עוד.",
+    title: "תפעול · מה חסר להזמנה?",
+    desc: "הסוכן קורא את ההזמנה ומשווה אותה למלאי. המחסן מקבל רשימת ליקוט ורואה מיד אילו פריטים חסרים.",
   },
   {
     graphic: "/assets/model/graphic-2.png",
-    title: "גבייה · מי עוד צריך לשלם?",
-    desc: "מרכזים את החשבוניות והתשלומים ברשימה אחת. הצוות רואה מי שילם ולמי כדאי להתקשר.",
+    title: "גבייה · למי שולחים תזכורת?",
+    desc: "הסוכן מצליב חשבוניות עם תשלומים שנקלטו ומכין תזכורות על יתרות פתוחות. מנהלת החשבונות מחליטה מה לשלוח.",
   },
 ];
 
@@ -59,10 +59,10 @@ export default function ModelSection() {
           className="mx-auto flex max-w-[760px] flex-col items-center gap-2 text-center"
         >
           <span className="rounded-[12px] bg-[#c3e3ff] px-6 py-2.5 text-[32px] font-medium leading-none tracking-[-1.2px] text-[#0e2a33] sm:rounded-[14px] sm:px-8 sm:py-3 sm:text-[38px] lg:rounded-[16px] lg:px-10 lg:py-3.5 lg:text-[52px]">
-            איפה מתחילים?
+            סוכני AI בעבודה
           </span>
           <h2 className="text-[30px] font-light leading-tight tracking-[-1.2px] text-[#0e2a33] sm:text-[34px] lg:text-[50px]">
-            שלושה תהליכים שהצוות שלכם יכיר
+            איזו משימה הייתם מעבירים לסוכן?
           </h2>
         </div>
 
