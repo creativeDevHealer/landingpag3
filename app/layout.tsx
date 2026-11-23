@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import ScrollReveal from "@/components/ScrollReveal";
 
 // Brand font (Discovery Fs) — the project uses only Light (300) and Medium
 // (500), so only those two faces are loaded.
@@ -42,6 +43,7 @@ export default function RootLayout({
     <html lang="he" dir="rtl" className={discovery.variable}>
       <body className="font-sans antialiased overflow-x-hidden">
         {children}
+        <ScrollReveal />
       </body>
     </html>
   );

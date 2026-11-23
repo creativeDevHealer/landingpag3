@@ -10,14 +10,14 @@ export default function StatsVideoCard() {
       playInline
       className="overflow-hidden rounded-[24px] shadow-[0_30px_55px_-25px_rgba(15,35,51,0.28)]"
       poster={
-        <img
+        <img loading="lazy" decoding="async"
           src="/assets/stats/video-card.svg"
           alt=""
           className="block w-full"
         />
       }
       playIcon={
-        <img
+        <img loading="lazy" decoding="async"
           src="/assets/play.svg"
           alt=""
           aria-hidden

@@ -13,7 +13,7 @@ function Row({ imgs, dir }: { imgs: string[]; dir: "rtl" | "ltr" }) {
         }}
       >
         {loop.map((name, i) => (
-          <img
+          <img loading="lazy" decoding="async"
             key={`${name}-${i}`}
             src={`/assets/mosaic/${name}.png`}
             alt="פרויקט"
@@ -32,7 +32,7 @@ export default function MosaicSection() {
         {/* dark navy rounded card */}
         <div className="relative overflow-hidden rounded-[24px] bg-[#0b242d] py-10 sm:py-12 lg:rounded-[32px] lg:py-16">
           {/* decorative leaf (bottom-right corner) */}
-          <img
+          <img loading="lazy" decoding="async"
             src="/assets/success/leaf1.svg"
             alt=""
             className="pointer-events-none absolute -bottom-16 right-0 hidden w-[420px] opacity-[0.06] sm:block"

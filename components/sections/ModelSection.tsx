@@ -7,18 +7,18 @@ type Card = {
 const cards: Card[] = [
   {
     graphic: "/assets/model/graphic-1.svg",
-    title: "חיסכון מיידי בזמן",
-    desc: "אוטומציה שמחליפה עבודה ידנית ומפנה את הצוות למה שבאמת מקדם את העסק.",
+    title: "מכירות · מי חוזר לליד?",
+    desc: "פנייה שמגיעה מהאתר נכנסת לכרטיס לקוח, עם שם האחראי ותזכורת לחזור אליו.",
   },
   {
     graphic: "/assets/model/graphic-3.png",
-    title: "יותר יעילות יותר סדר",
-    desc: "כל הכלים והנתונים מסונכרנים למערכת אחת מרכזית. אין יותר מידע שהולך לאיבוד באקסלים או תהליכים שנופלים בין הכיסאות.",
+    title: "מלאי ותפעול · מה נשאר במחסן?",
+    desc: "מכירה בקופה מעדכנת את המלאי. במחסן רואים מה ללקט ומתי להזמין עוד.",
   },
   {
     graphic: "/assets/model/graphic-2.png",
-    title: "צמיחה בלי להוסיף כוח אדם",
-    desc: "המערכת סופגת את העומס התפעולי ועושה את העבודה השחורה, כך שתוכלו לשרת יותר לקוחות ולגדול בלי לנפח את מצבת העובדים.",
+    title: "גבייה · מי עוד צריך לשלם?",
+    desc: "מרכזים את החשבוניות והתשלומים ברשימה אחת. הצוות רואה מי שילם ולמי כדאי להתקשר.",
   },
 ];
 
@@ -30,7 +30,7 @@ function ModelCard({ card, delay }: { card: Card; delay: number }) {
       style={{ transitionDelay: `${delay}ms` }}
     >
       <div className="relative aspect-[389/237] w-full shrink-0 bg-gradient-to-b from-[#eef5ff] to-white">
-        <img
+        <img loading="lazy" decoding="async"
           src={card.graphic}
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-center"
@@ -51,7 +51,7 @@ function ModelCard({ card, delay }: { card: Card; delay: number }) {
 
 export default function ModelSection() {
   return (
-    <section className="bg-white pb-14 lg:pb-24">
+    <section id="examples" className="bg-white pb-14 lg:pb-24">
       <div className="mx-auto max-w-[1200px] px-6">
         {/* heading */}
         <div
@@ -59,10 +59,10 @@ export default function ModelSection() {
           className="mx-auto flex max-w-[760px] flex-col items-center gap-2 text-center"
         >
           <span className="rounded-[12px] bg-[#c3e3ff] px-6 py-2.5 text-[32px] font-medium leading-none tracking-[-1.2px] text-[#0e2a33] sm:rounded-[14px] sm:px-8 sm:py-3 sm:text-[38px] lg:rounded-[16px] lg:px-10 lg:py-3.5 lg:text-[52px]">
-            המודל של Deploy
+            איפה מתחילים?
           </span>
           <h2 className="text-[30px] font-light leading-tight tracking-[-1.2px] text-[#0e2a33] sm:text-[34px] lg:text-[50px]">
-            מקסימום איכות, במינימום זמן ועלויות.
+            שלושה תהליכים שהצוות שלכם יכיר
           </h2>
         </div>
 
@@ -79,7 +79,7 @@ export default function ModelSection() {
             href="#contact"
             className="rounded-xl bg-gradient-to-t from-[#0180f5] to-[#72aaff] px-10 py-4 text-[20px] font-medium text-white shadow-[0_10px_30px_-8px_rgba(1,128,245,0.6)] transition-transform hover:-translate-y-0.5 lg:text-[22px]"
           >
-            לשיחת מיפוי פערים לעסק שלך »
+            לתיאום שיחת מיפוי
           </a>
         </div>
       </div>

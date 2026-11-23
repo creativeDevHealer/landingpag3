@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, ArrowLeft } from "@/components/icons";
-import CountUp from "@/components/CountUp";
+
 
 type Stat = { value: string; label: string };
 type Slide = {
@@ -17,41 +17,74 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    image: "/assets/success/dashboard.png",
-    alt: "לוח בקרה dipy",
-    heading: "פלטפורמת יוצרי\nהתוכן הגדולה בישראל",
-    bullets: [
-      "גייסה לפי שווי של מיליוני שקלים",
-      "עבודה עם החברות המובילות ביותר",
+    "image": "/assets/success/dashboard.png",
+    "alt": "ממשק הקמפיינים של Dipy",
+    "heading": "Dipy · ניהול קמפיין\nמהבריף ועד התוכן",
+    "bullets": [
+      "המותג מפרסם בריף ומקבל הצעות מיוצרים.",
+      "היוצרים והמותג מתאמים את העבודה באותה מערכת."
     ],
-    stats: [
-      { value: "-60%", label: "עלויות פיתוח" },
-      { value: "₪247K+", label: "הכנסות חודשיות" },
-      { value: "x3", label: "מהירות לשוק" },
-    ],
+    "stats": [
+      {
+        "value": "בריף",
+        "label": "מגדירים מה מצלמים"
+      },
+      {
+        "value": "התאמה",
+        "label": "בוחרים יוצרים"
+      },
+      {
+        "value": "תוכן",
+        "label": "מנהלים את ההפקה"
+      }
+    ]
   },
   {
-    image: "/assets/success/remi.png",
-    alt: "לוח בקרה Remi",
-    heading: "בוט מבוסס וואטספ\nלניהול יומן ותזכורות",
-    bullets: ["מעל 20,000 משתמשים פעילים בישראל"],
-    stats: [
-      { value: "20k+", label: "משתמשים פעילים" },
-      { value: "₪288k+", label: "הכנסות (חודש)" },
-      { value: "x3", label: "מהירות לשוק" },
+    "image": "/assets/success/remi.png",
+    "alt": "ניהול יומן ותזכורות ב־Remi",
+    "heading": "Remi · מהודעה בוואטסאפ\nלאירוע ביומן",
+    "bullets": [
+      "כותבים לרמי מה לזכור ומתי.",
+      "הפגישה מתווספת ליומן והתזכורת מגיעה בוואטסאפ."
     ],
+    "stats": [
+      {
+        "value": "הודעה",
+        "label": "כותבים לרמי"
+      },
+      {
+        "value": "יומן",
+        "label": "שומרים את המועד"
+      },
+      {
+        "value": "תזכורת",
+        "label": "מקבלים עדכון"
+      }
+    ]
   },
   {
-    image: "/assets/success/adtool.png",
-    alt: "מערכת ליצירת מודעות",
-    heading: "מערכת המובילה בארץ ליצירת\nמודעות ממירות בקליק",
-    bullets: ["מעל 20,000 משתמשים פעילים בישראל"],
-    stats: [
-      { value: "-60%", label: "עלויות פיתוח" },
-      { value: "₪107,283", label: "מחזור פעילות חודשי" },
-      { value: "1/3", label: "מזמן הפיתוח הממוצע" },
+    "image": "/assets/success/adtool.png",
+    "alt": "מסך יצירת מודעות ב־Craftad",
+    "heading": "Craftad · מבריף שיווקי\nלטיוטת מודעה",
+    "bullets": [
+      "הצוות בוחר קהל ומסר ומקבל טיוטת מודעה.",
+      "את הגרפיקה והנוסח אפשר לערוך לפני הפרסום."
     ],
-  },
+    "stats": [
+      {
+        "value": "קהל",
+        "label": "מגדירים למי פונים"
+      },
+      {
+        "value": "מסר",
+        "label": "בוחרים מה לומר"
+      },
+      {
+        "value": "טיוטה",
+        "label": "עורכים את המודעה"
+      }
+    ]
+  }
 ];
 
 export default function SuccessStories() {
@@ -99,12 +132,12 @@ export default function SuccessStories() {
         {/* leaf watermarks — top-left (leaf2 = Group 11283) and bottom-right
             (leaf1 = Group 11282), placed at the Figma frame coordinates. The
             0.12 opacity is baked into the SVGs, so no extra opacity here. */}
-        <img
+        <img loading="lazy" decoding="async"
           src="/assets/success/leaf2.svg"
           alt=""
           className="pointer-events-none absolute left-[-269px] top-[-462px] h-[813px] w-[443px]"
         />
-        <img
+        <img loading="lazy" decoding="async"
           src="/assets/success/leaf1.svg"
           alt=""
           className="pointer-events-none absolute bottom-[-376px] right-[-174px] h-[489px] w-[490px]"
@@ -117,10 +150,10 @@ export default function SuccessStories() {
             className="mx-auto flex max-w-[760px] flex-col items-center gap-3 text-center lg:max-w-none"
           >
             <span className="rounded-[12px] bg-[#c3e3ff] px-6 py-2.5 text-[32px] font-medium leading-none tracking-[-1.2px] text-[#0e2a33] sm:rounded-[14px] sm:px-8 sm:py-3 sm:text-[38px] lg:rounded-[16px] lg:px-10 lg:py-3.5 lg:text-[52px]">
-              סיפורי הצלחה
+              מתיק העבודות
             </span>
             <h2 className="text-[30px] font-light leading-tight tracking-[-1.4px] text-white sm:text-[38px] lg:whitespace-nowrap lg:text-[58px]">
-              איך נראית התייעלות ארגונית בשטח.
+              כך נראית העבודה בתוך המערכת
             </h2>
           </div>
 
@@ -134,7 +167,7 @@ export default function SuccessStories() {
             {/* dashboard mockup — fixed box (design 528×353) with object-cover
                 so all three slides render at exactly the same size. */}
             <div className="w-full shrink-0 lg:w-auto">
-              <img
+              <img loading="lazy" decoding="async"
                 key={`img-${active}`}
                 src={slide.image}
                 alt={slide.alt}
@@ -155,7 +188,7 @@ export default function SuccessStories() {
                 <h3 className="max-w-[460px] text-[26px] font-medium leading-tight tracking-[-1.2px] text-white sm:max-w-[540px] sm:text-[32px] lg:max-w-[640px] lg:text-[44px]">
                   {slide.heading.includes("\n")
                     ? slide.heading.split("\n").map((line) => (
-                        <span key={line} className="block whitespace-nowrap">
+                        <span key={line} className="block">
                           {line}
                         </span>
                       ))
@@ -175,7 +208,7 @@ export default function SuccessStories() {
                         dir="rtl"
                         className="inline-flex items-center gap-2 align-middle"
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src="/assets/success/check.svg"
                           alt=""
                           className="size-[18px] shrink-0"
@@ -194,14 +227,11 @@ export default function SuccessStories() {
                     className={`flex h-[100px] flex-col justify-center gap-1 rounded-lg border border-[#4298fb] bg-[rgba(125,194,255,0.12)] px-5 text-right text-white backdrop-blur-[5px] sm:h-[118px] lg:w-[181px] lg:flex-none ${i === 2 ? "col-span-2 lg:col-span-1" : ""} ${enterClass}`}
                     style={{ animationDelay: `${160 + i * 70}ms` }}
                   >
-                    {/* dir=ltr so the +/- signs sit on the correct side
-                        (+ on the right, - on the left) instead of being
-                        flipped by the RTL bidi reordering. */}
                     <p
-                      dir="ltr"
+                      dir="rtl"
                       className="text-[30px] font-medium leading-none tracking-[-1px] sm:text-[36px] lg:text-[40px]"
                     >
-                      <CountUp key={`${active}-${s.value}`} value={s.value} />
+                      {s.value}
                     </p>
                     <p className="text-[18px]">{s.label}</p>
                   </div>
@@ -236,7 +266,7 @@ export default function SuccessStories() {
                     onClick={() => goTo(i)}
                     aria-label={`שקופית ${i + 1}`}
                     aria-current={i === active}
-                    className={`h-[3px] w-14 rounded-full transition ${
+                    className={`h-[3px] w-8 rounded-full sm:w-14 transition ${
                       i === active
                         ? "bg-gradient-to-r from-[#0180f5] to-[#72aaff]"
                         : "bg-white/20 hover:bg-white/40"

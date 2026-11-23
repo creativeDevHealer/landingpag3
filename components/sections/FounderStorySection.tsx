@@ -9,18 +9,14 @@ export default function FounderStorySection() {
         {/* text — right side in RTL */}
         <div data-reveal className="w-full max-w-[470px] text-right">
           <h2 className="text-[30px] font-light leading-tight tracking-[-1px] text-[#0e2a33] sm:text-[34px] lg:text-[42px]">
-            איך הובלנו את מייסד webiz
+            איך הזמנה ב־Webiz
             <br />
-            <span className="font-medium">להגשים את חזון המיזם שלו</span>
+            <span className="font-medium">פותחת את דלת המשרד?</span>
           </h2>
           <p className="mt-5 text-[18px] leading-[1.9] tracking-[-0.3px] text-[#6e7f85] lg:text-[20px]">
-            <span className="font-medium text-[#0e2a33]">
-              מאיר פלא – פנה אלינו עם מטרה אחת ברורה:
-            </span>{" "}
-            לקבל את תוצר הפרימיום הגבוה ביותר לתקציב נתון, מבלי להתפשר על האיכות.
-            במקום לשרוף חודשים ארוכים, יישמנו את מודל הפיתוח שלנו. התוצאה העסקית
-            והמוצרית נמצאת בסרטון שלפניך.
+            הלקוח בוחר משרד ושעות ומשלם באפליקציה. ההזמנה מחוברת לבקרת הכניסה במתחם, והצוות רואה את ההזמנות בלוח ניהול אחד.
           </p>
+          <a href="https://dply.co.il/projects/webiz/" className="mt-4 inline-block text-lg text-[#0862a5] underline underline-offset-4">לסיפור של Webiz בתיק העבודות</a>
         </div>
 
         {/* video — left side in RTL */}
@@ -31,10 +27,10 @@ export default function FounderStorySection() {
         >
           <YouTubePlayButton
             videoId={YOUTUBE_ID}
-            title="איך הובלנו את מייסד webiz"
+            title="מאיר פלא, מייסד Webiz, מספר על העבודה עם דיפלוי"
             className="overflow-hidden rounded-[20px] shadow-[0_20px_50px_-20px_rgba(15,35,51,0.25)] lg:w-[598px]"
             poster={
-              <img
+              <img loading="lazy" decoding="async"
                 src="/assets/1.svg"
                 alt=""
                 className="block w-full rounded-[20px] lg:w-[598px]"

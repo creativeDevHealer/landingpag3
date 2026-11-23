@@ -1,14 +1,11 @@
 import CountUp from "@/components/CountUp";
 import StatsVideoCard from "@/components/sections/StatsVideoCard";
 
-// Order/sides match the design: 120/52 on the right, 13M/80 on the left.
 const rightStats = [
-  { value: "+120", label: "מוצרים טכנולוגיים שהושקו לשוק." },
-  { value: "+52", label: "מומחי מוצר,\nפיתוח ו-UX." },
+  { value: "200+", label: "פרויקטים שביצענו" },
 ];
 const leftStats = [
-  { value: "+13M", label: "גיוסי הון והכנסות למיזמים שפיתחנו." },
-  { value: "80+", label: "יזמים ולקוחות אנטרפרייז פעילים." },
+  { value: "18", label: "אנשי צוות בדיפלוי" },
 ];
 
 function StatCard({
@@ -48,8 +45,8 @@ export default function StatsSection() {
           data-reveal
           className="mx-auto max-w-[600px] text-center text-[30px] font-light leading-tight tracking-[-1.4px] text-[#0e2a33] sm:text-[36px] lg:text-[52px]"
         >
-          מי שכבר עבר איתנו את הדרך,{" "}
-          <span className="font-medium">מספר אותה טוב יותר מאיתנו.</span>
+          האנשים שמאחורי המערכות{" "}
+          <span className="font-medium">של דיפלוי</span>
         </h2>
 
         <div className="mt-14 flex flex-col items-center justify-center gap-6 lg:flex-row lg:gap-0">
@@ -77,7 +74,7 @@ export default function StatsSection() {
             href="#contact"
             className="rounded-[17px] bg-gradient-to-t from-[#0180f5] to-[#72aaff] px-10 py-4 text-[20px] font-medium text-white shadow-[0_12px_30px_-10px_rgba(1,128,245,0.6)] transition-transform hover:-translate-y-0.5 lg:text-[22px]"
           >
-            לשיחת ייעוץ עבור המיזם שלך »
+            לתיאום שיחת מיפוי
           </a>
         </div>
       </div>

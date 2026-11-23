@@ -6,26 +6,26 @@ const steps = [
   {
     n: "01",
     img: "/assets/process/step1.png",
-    title: "מיפוי תהליכים ופערים",
-    desc: "לפני שמפתחים, מבינים איך העבודה באמת מתנהלת: איפה המידע תקוע, אילו פעולות חוזרות על עצמן, ומה גורם לעיכובים, טעויות וכפילויות.",
+    title: "ממפים תהליך אחד",
+    desc: "מסתכלים על דוגמה מהעסק ומזהים איזו פעולה הצוות עושה שוב ושוב.",
   },
   {
     n: "02",
     img: "/assets/process/step2.svg",
-    title: "אפיון מערכת מותאמת לעסק",
-    desc: "מתרגמים את הצרכים למבנה ברור: מסכים, תפקידים, הרשאות, תהליכים, אוטומציות וחיבורים לכלים שכבר קיימים בארגון.",
+    title: "בוחרים את הצעד הבא",
+    desc: "בודקים מה אפשר לשפר בכלים הקיימים ומה מצדיק פיתוח.",
   },
   {
     n: "03",
     img: "/assets/process/step3.png",
-    title: "פיתוח מערכת ואוטומציות",
-    desc: "בונים מערכת פנימית שמרכזת מידע, מחברת בין מחלקות ומחליפה פעולות ידניות בתהליכים חכמים, יציבים וקלים לניהול.",
+    title: "בונים ומחברים",
+    desc: "מחברים את המערכות ובודקים תרחיש עבודה שלם.",
   },
   {
     n: "04",
     img: "/assets/process/step4.png",
-    title: "הטמעה, בדיקות ושיפור",
-    desc: "מוודאים שהמערכת עובדת כמו שצריך בשטח: בודקים תהליכים, מתקנים חיכוכים, מדריכים את הצוות ומבצעים התאמות לפי שימוש אמיתי.",
+    title: "מפעילים עם הצוות",
+    desc: "הצוות מתנסה בתהליך החדש. עוברים יחד על מה שדורש התאמה.",
   },
 ];
 
@@ -65,7 +65,7 @@ function StepText({ title, desc }: { title: string; desc: string }) {
 function StepImage({ src }: { src: string }) {
   return (
     <div className="relative overflow-hidden rounded-xl bg-gradient-to-b from-[rgba(4,129,245,0.12)] to-transparent">
-      <img src={src} alt="" className="block w-full" />
+      <img loading="lazy" decoding="async" src={src} alt="" className="block w-full" />
     </div>
   );
 }
@@ -146,9 +146,9 @@ export default function ProcessSection() {
     <section className="relative overflow-hidden bg-white py-14 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-6">
         <h2 className="text-center text-[34px] font-light leading-tight tracking-[-0.6px] text-[#0e2933] lg:text-[56px]">
-          מרעיון לאפליקציה באוויר
+          מהשיחה הראשונה
           <br />
-          <span className="font-medium">ב-4 שלבים טקטיים.</span>
+          <span className="font-medium">עד שהצוות עובד עם המערכת</span>
         </h2>
 
         <div ref={timelineRef} className="relative mt-10 lg:mt-16">
@@ -223,7 +223,7 @@ export default function ProcessSection() {
             href="#contact"
             className="rounded-xl bg-gradient-to-t from-[#0180f5] to-[#72aaff] px-6 py-4 text-center text-[18px] font-medium text-white shadow-[0_12px_30px_-10px_rgba(1,128,245,0.6)] transition-transform hover:-translate-y-0.5 sm:px-10 sm:text-[20px] lg:text-[22px]"
           >
-            לבדיקת התאמה עבור המיזם שלך »
+            לתיאום שיחת מיפוי
           </a>
         </div>
       </div>

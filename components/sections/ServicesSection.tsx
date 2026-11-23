@@ -1,8 +1,8 @@
 const services = [
   {
     icon: "web",
-    title: "דשבורד",
-    subtitle: "מנהלים מרכזי",
+    title: "לוח בקרה",
+    subtitle: "למנהלים",
   },
   {
     icon: "app",
@@ -27,7 +27,7 @@ const services = [
   {
     icon: "spec",
     title: "אוטומציות",
-    subtitle: "חוצות-ארגון",
+    subtitle: "בין מערכות",
   },
 ];
 
@@ -39,9 +39,9 @@ export default function ServicesSection() {
           data-reveal
           className="text-center text-[32px] font-light leading-tight tracking-[-0.6px] text-[#0e2933] lg:text-[52px]"
         >
-          חלק מהפיתוחים שאנחנו
+          מה אפשר לחבר
           <br />
-          <span className="font-medium">יכולים ליצור עבור המיזם שלך</span>
+          <span className="font-medium">ומה אפשר לבנות?</span>
         </h2>
 
         <div className="mt-14 grid grid-cols-2 gap-5 md:grid-cols-3">
@@ -52,7 +52,7 @@ export default function ServicesSection() {
               style={{ transitionDelay: `${i * 80}ms` }}
               className="flex flex-col items-center justify-center gap-4 rounded-[20px] bg-white py-8 shadow-[0_12px_44px_0_rgba(25,144,255,0.06)] transition-transform hover:-translate-y-1 lg:gap-5 lg:py-10"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={`/assets/services/${s.icon}.png`}
                 alt=""
                 className="h-[64px] w-auto object-contain lg:h-[88px]"
@@ -74,7 +74,7 @@ export default function ServicesSection() {
             href="#contact"
             className="rounded-xl bg-gradient-to-t from-[#0180f5] to-[#72aaff] px-6 py-4 text-center text-[18px] font-medium text-white shadow-[0_12px_30px_-10px_rgba(1,128,245,0.6)] transition-transform hover:-translate-y-0.5 sm:px-10 sm:text-[20px] lg:text-[22px]"
           >
-            לשיחת ייעוץ עבור המיזם שלך »
+            לתיאום שיחת מיפוי
           </a>
         </div>
       </div>

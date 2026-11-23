@@ -1,43 +1,27 @@
 import ComparisonScroll from "@/components/ComparisonScroll";
 
 const criteria = [
-  "התאמה לעסק",
-  "אוטומציה וייעול",
-  "שליטה בנתונים",
-  "עלויות וצמיחה",
-  "הטמעה ותמיכה",
-  "מיפוי וזיהוי פערים",
-  "סנכרון מחלקות",
+  "מתי זה מתאים",
+  "איך מעדכנים",
+  "מה רואים ביחד"
 ];
 
 const manual = [
-  "100% בלאגן מתמשך",
-  "לא קיימת, הכל עבודה שחורה",
-  "מידע מפוזר ואבוד",
-  "שורף כסף על זמן עובדים",
-  "תלוי בזיכרון של עובדים",
-  "מכבים שריפות ביומיום",
-  "כל מחלקה עובדת בנפרד",
+  "תהליך קטן ומשתנה",
+  "מזינים בכל קובץ",
+  "מה שרשום בגיליון"
 ];
 
 const generic = [
-  "חלקית, העסק מתיישר לתוכנה",
-  "בסיסית, דורשת אינטגרציות",
-  "תלויה במגבלות המערכת",
-  "מנוי חודשי שמתייקר בגדילה",
-  'פניות לתמיכה בחו"ל',
-  "דוחפים פיצ'רים קיימים",
-  "דורש מעקפים מסורבלים",
+  "יש כלי שמתאים לעבודה",
+  "לפי אפשרויות הכלי",
+  "דוחות שהכלי מציע"
 ];
 
 const deploy = [
-  "100% מותאם לצווארי הבקבוק",
-  "המערכת עובדת בשבילכם",
-  "שליטה מלאה ודשבורד מרכזי",
-  "השקעה שמחזירה את עצמה (ROI)",
-  "ליווי צמוד והדרכת הצוות",
-  "שומעים ובונים פתרון מדויק",
-  "מחבר את כל הארגון יחד",
+  "כמה צוותים וכלים מעורבים",
+  "עדכון עובר בין המערכות",
+  "מה שחשוב לצוות שלכם"
 ];
 
 // Plain (white-panel) column: header + bottom-aligned rows with full-width separators.
@@ -63,12 +47,12 @@ export default function ComparisonSection() {
   return (
     <section className="relative overflow-hidden bg-[#e7f1fb] py-14 lg:py-24">
       {/* decorative question marks (Figma 195:1270 left / 195:1268 right) */}
-      <img
+      <img loading="lazy" decoding="async"
         src="/assets/question2.svg"
         alt=""
         className="pointer-events-none absolute left-[19%] top-[78px] hidden w-[46px] rotate-[8deg] opacity-[0.18] sm:block"
       />
-      <img
+      <img loading="lazy" decoding="async"
         src="/assets/question1.svg"
         alt=""
         className="pointer-events-none absolute right-[14%] top-[118px] hidden w-[58px] -rotate-[10deg] opacity-[0.18] sm:block"
@@ -83,11 +67,7 @@ export default function ComparisonSection() {
             <span className="font-medium">מערכת מותאמת אישית?</span>
           </h2>
           <p data-reveal className="text-[20px] leading-7 tracking-[-0.54px] text-[#6e7f85] lg:text-[22px]">
-            מערכות גנריות מאלצות את העסק להתאים את עצמו אליהן,
-            <br />
-            ועבודה ידנית שורפת לכם שעות. הנה ההבדל כשבונים מערכת
-            <br />
-            שמתאימה בדיוק למידות שלכם.
+            לפעמים גיליון מספיק. כשכמה אנשים צריכים לעדכן את אותו פרט, כדאי לבדוק חיבור בין הכלים.
           </p>
         </div>
 
@@ -111,7 +91,7 @@ export default function ComparisonSection() {
             {/* deploy — elevated white card with blue border (overlaps neighbours) */}
             <div className="relative z-30 -my-11 flex min-w-[290px] flex-col rounded-[26px] border-[5px] border-[rgba(1,128,245,0.12)] bg-gradient-to-b from-white to-[#eef5ff] px-6 py-11 shadow-[0_30px_80px_rgba(14,42,51,0.10)]">
               <div className="flex h-[80px] items-center justify-center">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/brand/deploy-logo-color.svg"
                   alt="deploy"
                   className="h-8 w-[150px] object-contain"
@@ -129,27 +109,21 @@ export default function ComparisonSection() {
 
             {/* generic + manual on a white rounded panel (LEFT) */}
             <div className="flex flex-1 rounded-l-[24px] bg-white px-4">
-              <PlainColumn header="מערכת מדף גנרית" values={generic} />
-              <PlainColumn header="ניהול ידני או ניירת" values={manual} />
+              <PlainColumn header="מערכת מדף" values={generic} />
+              <PlainColumn header="אקסל וטבלאות" values={manual} />
             </div>
           </div>
         </ComparisonScroll>
 
         {/* footer */}
         <div className="mx-auto mt-10 flex max-w-[620px] flex-col items-center gap-5 text-center">
-          <p data-reveal className="text-[30px] font-light leading-snug tracking-[-0.96px] text-black lg:text-[38px]">
-            טכנולוגיה היא רק כלי. אנחנו קודם כל
-            <br />
-            מבינים את העסק שלך,
-            <br />
-            ורק אז מפתחים את הפתרון.
-          </p>
+
           <a
             href="#contact"
             data-reveal
             className="rounded-lg bg-gradient-to-b from-[#63a3fe] to-[#1687f7] px-8 py-3.5 text-[20px] font-medium text-white transition-transform hover:-translate-y-0.5 lg:text-[22px]"
           >
-            לבדיקת התאמה עבור המיזם שלך
+            לתיאום שיחת מיפוי
           </a>
         </div>
       </div>

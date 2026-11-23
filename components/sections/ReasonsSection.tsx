@@ -1,31 +1,36 @@
-import CountUp from "@/components/CountUp";
+
 
 const items = [
-  "חיסכון קריטי בשעות עבודה שחורה של הצוות",
-  "הפסקת התלות באקסלים, ניירת וניהול ידני",
-  "מניעת טעויות אנוש ששורפות כסף ולקוחות",
-  "ריכוז כל הנתונים, הכלים והמחלקות במסך אחד",
-  "אוטומציה שמייעלת את השירות והתפעול השוטף",
-  "תשתית טכנולוגית עצמאית שגדלה יחד עם העסק/הארגון",
-  "ייעול תהליכי שיווק ומכירה",
+  "כמה זמן עובר מפנייה של לקוח ועד שחוזרים אליו?",
+  "כמה יחידות חסרות כשמשווים את הקופה לספירה במחסן?",
+  "כמה כסף מופיע בחשבוניות שעדיין פתוחות?"
 ];
 
 const stats = [
-  { value: "2x", label: "יעילות תפעולית" },
-  { value: "30%", label: "פחות זמן מבוזבז" },
-  { value: "2x", label: "חיסכון בהוצאות" },
+  {
+    "value": "דק׳",
+    "label": "עד שחוזרים לליד"
+  },
+  {
+    "value": "יח׳",
+    "label": "פער במלאי"
+  },
+  {
+    "value": "₪",
+    "label": "יתרה לגבייה"
+  }
 ];
 
 export default function ReasonsSection() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#72aaff] to-[#0180f5] py-14 lg:py-20">
       {/* decorative watermarks */}
-      <img
+      <img loading="lazy" decoding="async"
         src="/assets/success/leaf1.svg"
         alt=""
         className="pointer-events-none absolute -right-24 top-1/3 hidden w-[420px] opacity-10 [filter:brightness(0)_invert(1)] sm:block"
       />
-      <img
+      <img loading="lazy" decoding="async"
         src="/assets/success/leaf2.svg"
         alt=""
         className="pointer-events-none absolute -left-24 -top-10 hidden w-[360px] opacity-10 [filter:brightness(0)_invert(1)] sm:block"
@@ -36,9 +41,9 @@ export default function ReasonsSection() {
           data-reveal
           className="text-center text-[30px] font-light leading-snug tracking-[-0.6px] text-white sm:text-[34px] lg:text-[52px]"
         >
-          הסיבות שמערכת פנים-ארגונית
+          איך יודעים
           <br />
-          <span className="font-medium">מחזירה את ההשקעה מהר</span>
+          <span className="font-medium">מה השתפר?</span>
         </h2>
 
         <ul className="mx-auto mt-10 flex max-w-[620px] flex-col gap-3.5 lg:mt-12">
@@ -49,7 +54,7 @@ export default function ReasonsSection() {
               style={{ transitionDelay: `${i * 80}ms` }}
               className="flex items-center justify-start gap-3 rounded-[15px] bg-white/[0.88] px-4 py-4 text-right backdrop-blur-md sm:px-5"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src="/assets/success/check.svg"
                 alt=""
                 className="size-8 shrink-0"
@@ -71,17 +76,17 @@ export default function ReasonsSection() {
                 style={{ transitionDelay: `${i * 120}ms` }}
                 className="flex flex-col items-center gap-1"
               >
-                <div className="relative flex h-[66px] w-[80px] items-center justify-center sm:h-[82px] sm:w-[100px]">
-                  <img
+                <div className="relative flex h-[66px] w-[68px] items-center justify-center sm:h-[82px] sm:w-[100px]">
+                  <img loading="lazy" decoding="async"
                     src="/assets/reasons/badge.svg"
                     alt=""
                     className="absolute inset-0 h-full w-full"
                   />
                   <span className="relative bg-gradient-to-br from-white to-[#c9c9c9] bg-clip-text text-[36px] font-medium tracking-[-1.4px] text-transparent sm:text-[44px] lg:text-[54px]">
-                    <CountUp value={s.value} />
+                    {s.value}
                   </span>
                 </div>
-                <span className="text-[19px] font-light tracking-[-0.6px] text-white sm:text-[23px] lg:text-[26px]">
+                <span className="text-center text-[15px] font-light tracking-[-0.6px] text-white sm:text-[23px] lg:text-[26px]">
                   {s.label}
                 </span>
               </div>
