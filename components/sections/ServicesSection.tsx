@@ -39,9 +39,9 @@ export default function ServicesSection() {
           data-reveal
           className="text-center text-[32px] font-light leading-tight tracking-[-0.6px] text-[#0e2933] lg:text-[52px]"
         >
-          מערכת שמתאימה לדרך
+          איפה AI יכול לעזור
           <br />
-          <span className="font-medium">שבה העסק שלכם עובד</span>
+          <span className="font-medium">לצוות שלכם?</span>
         </h2>
 
         <div className="mt-14 grid grid-cols-2 gap-5 md:grid-cols-3">

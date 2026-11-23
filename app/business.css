@@ -47,11 +47,7 @@ a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #26
 .sector-picker button { border:1px solid #bed3df; color:#264b58; border-radius:999px; padding:7px 14px; font-size:16px; background:#fff; }
 .sector-picker button[aria-pressed="true"] { background:#123541; border-color:#123541; color:#fff; }
 .sector-picker button:hover:not([aria-pressed="true"]) { background:#eff6fb; }
-.compare-groups { width:fit-content; margin:24px auto 0; padding:4px; display:flex; border:1px solid #bfd4e5; border-radius:14px; background:#f4f9fd; }
-.compare-groups button { padding:8px 18px; color:#365361; border-radius:10px; font-weight:500; }
-.compare-groups button[aria-pressed="true"] { background:#123541; color:white; }
-.compare-groups button:hover:not([aria-pressed="true"]) { background:#e3eff8; }
-.workflow-table-wrap { margin:13px auto 0; padding-block:12px; }
+.workflow-table-wrap { margin:clamp(28px,4vw,48px) auto 0; padding-block:12px; }
 .workflow-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; color:#29434e; font-size:clamp(15px,1.16vw,18px); line-height:1.38; }
 .workflow-table th, .workflow-table td { padding:14px clamp(8px,1vw,16px); vertical-align:middle; text-align:center; }
 .workflow-table thead th { font-size:1.18em; font-weight:500; background:white; height:80px; }
@@ -67,7 +63,7 @@ a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #26
 .workflow-table tbody tr + tr th { border-top:1px solid #284651; }
 .workflow-table thead th:last-child { border-start-end-radius:20px; }
 .workflow-table tbody tr:last-child td:last-child { border-end-end-radius:20px; }
-.workflow-table .deploy-cell { width:21%; background:#f6fbff; color:#10394a; text-align:start; font-weight:500; border-inline:2px solid #c1ddf5; padding-inline:clamp(10px,1.6vw,24px); }
+.workflow-table .deploy-cell { width:30%; background:#f6fbff; color:#10394a; text-align:start; font-weight:500; border-inline:2px solid #c1ddf5; padding-inline:clamp(10px,1.6vw,24px); }
 .workflow-table thead .deploy-cell { position:relative; text-align:center; }
 .workflow-table thead .deploy-cell::before, .workflow-table tbody tr:last-child .deploy-cell::after { content:""; position:absolute; inset-inline:-2px; height:14px; background:inherit; border:2px solid #c1ddf5; }
 .workflow-table thead .deploy-cell::before { bottom:100%; border-bottom:0; border-radius:18px 18px 0 0; }
@@ -76,28 +72,23 @@ a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #26
 .workflow-table tbody tr:first-child td { border-top:1px solid #e5edf3; }
 .comparison-check { display:inline-flex; align-items:center; gap:8px; }
 .comparison-check img { flex:none; width:18px; height:18px; }
-.compare-controls { display:none; }
-@media (max-width:1099px) {
-  .compare-groups { display:none; }
-  .compare-controls { display:flex; align-items:center; justify-content:center; gap:10px; color:#123542; }
-  .compare-controls select { max-width:55%; border:1px solid #aac6d8; border-radius:10px; padding:8px 12px; font:inherit; background:white; }
-  .workflow-table-wrap { margin:17px auto 0; max-width:780px; }
-  .workflow-table { font-size:17px; }
-  .workflow-table .alt-cell:not(.chosen) { display:none; }
-  .workflow-table .criteria-head, .workflow-table tbody th { width:28%; }
-  .workflow-table .deploy-cell { width:37%; }
-  .workflow-table thead .chosen { border-start-end-radius:18px; }
-  .workflow-table tbody tr:last-child .chosen { border-end-end-radius:18px; }
-}
-@media (max-width:599px) {
-  .workflow-table { font-size:15px; line-height:1.3; }
-  .workflow-table th, .workflow-table td { padding:11px 6px; }
-  .workflow-table .deploy-cell { width:39%; padding-inline:7px; }
-  .workflow-table .criteria-head, .workflow-table tbody th { width:28%; padding-inline:8px; }
-  .workflow-table thead th { font-size:16px; height:63px; }
-  .workflow-table thead img { max-width:90%; height:24px; }
-  .comparison-check { gap:4px; }
-  .comparison-check img { width:14px; height:14px; }
+.workflow-table tbody tr:first-child .deploy-cell { color:#095786; font-weight:650; }
+@media (max-width:639px) {
+  .workflow-table { display:block; font-size:15px; line-height:1.36; }
+  .workflow-table thead, .workflow-table tbody { display:block; }
+  .workflow-table tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .workflow-table th, .workflow-table td { padding:10px 6px; min-width:0; }
+  .workflow-table thead th { display:flex; flex-direction:column; justify-content:center; height:auto; min-height:66px; font-size:16px; }
+  .workflow-table thead .criteria-head { position:absolute; width:1px; height:1px; min-height:0; padding:0; clip-path:inset(50%); overflow:hidden; }
+  .workflow-table thead img { width:80px; max-width:95%; height:24px; }
+  .workflow-table .deploy-cell { width:auto; padding-inline:6px; }
+  .workflow-table tbody th { grid-column:1 / -1; width:auto; padding:6px 11px; font-size:14px; }
+  .workflow-table tbody tr:first-child th, .workflow-table tbody tr:last-child th { border-radius:0; }
+  .workflow-table tbody td { text-align:start; }
+  .workflow-table tbody tr + tr td, .workflow-table tbody tr + tr th { border-top:0; }
+  .workflow-table thead .deploy-cell::before { height:8px; }
+  .comparison-check { align-items:baseline; gap:3px; }
+  .comparison-check img { align-self:flex-start; margin-top:3px; width:12px; height:12px; }
 }
 
 .improvement-section { background:#fff; color:#102d36; padding:clamp(54px,6vw,92px) clamp(18px,4vw,60px); }

@@ -12,8 +12,8 @@ export default function StatsSection() {
               איך זה לעבוד<br /><strong className="font-medium text-[#c3e3ff]">עם דיפלוי?</strong>
             </h2>
             <p className="mt-4 max-w-[34ch] text-[18px] leading-[1.5] text-[#d6e4e7] sm:text-[21px]">הלקוחות שלנו מספרים על העבודה המשותפת, במילים שלהם.</p>
-            <dl className="mt-6 flex gap-6 border-t border-white/20 pt-5 sm:gap-9 lg:mt-8">
-              {[["200+", "פרויקטים שביצענו"], ["18", "אנשי צוות בדיפלוי"]].map(([value, label]) => (
+            <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-white/20 pt-5 sm:gap-5 lg:mt-8">
+              {[["200+", "פרויקטים שביצענו"], ["18", "אנשי צוות בדיפלוי"], ["5", "שנות ניסיון בפיתוח"]].map(([value, label]) => (
                 <div key={label} className="flex flex-col-reverse gap-1">
                   <dt className="text-[15px] text-[#e0eaf0] sm:text-[17px]">{label}</dt>
                   <dd dir="ltr" className="text-right text-[33px] font-medium leading-none text-[#a5d6ff] sm:text-[40px]"><CountUp value={value} /></dd>

@@ -73,7 +73,7 @@ export default function ModelSection() {
           className="mx-auto flex max-w-[760px] flex-col items-center gap-2 text-center"
         >
           <span className="rounded-[12px] bg-[#c3e3ff] px-6 py-2.5 text-[32px] font-medium leading-none tracking-[-1.2px] text-[#0e2a33] sm:rounded-[14px] sm:px-8 sm:py-3 sm:text-[38px] lg:rounded-[16px] lg:px-10 lg:py-3.5 lg:text-[52px]">
-            המערכת שלכם בפעולה
+            סוכני AI בעבודה
           </span>
           <h2 className="text-[30px] font-light leading-tight tracking-[-1.2px] text-[#0e2a33] sm:text-[34px] lg:text-[50px]">
             מה משתפר ביום העבודה?
