@@ -59,19 +59,19 @@ export default function Hero() {
 
       {/* content */}
       <div className="relative z-20 mx-auto flex min-h-[560px] max-w-[820px] flex-col items-center justify-center px-6 pb-28 pt-40 text-center sm:min-h-[640px] sm:px-8 sm:pb-36 sm:pt-48 lg:min-h-[650px] lg:justify-start lg:px-6 lg:pb-28 lg:pt-36">
-        <span className="mb-5 rounded-full border border-[#72aaff]/45 px-6 py-2.5 text-[16px] tracking-[-0.2px] text-white sm:mb-7 sm:px-8 sm:py-3 sm:text-[18px] lg:px-10 lg:py-3.5 lg:text-[20px]">
-          הטמעת AI בעסקים ובארגונים
-        </span>
-
         <h1 className="flex w-full flex-col items-center gap-1.5 text-[clamp(24px,7.8vw,38px)] font-light leading-tight tracking-[-1px] text-white sm:text-[48px] sm:tracking-[-1px] lg:text-[62px] lg:tracking-[-1.68px]">
-          <span className="px-1">לא חסכנו לכם זמן או כסף?</span>
+          <span className="px-1">לטפל ביותר לקוחות</span>
           <span className="rounded-[10px] bg-[#e2f2ff] px-3 pb-1.5 pt-0.5 font-medium text-[#0e2a33] sm:px-4">
-            לא שילמתם.
+            עם אותו צוות.
           </span>
         </h1>
 
         <p className="mt-7 text-balance max-w-[520px] text-[18px] font-light leading-7 tracking-[-0.54px] text-white/75 sm:text-[20px] lg:max-w-[580px] lg:text-[22px] lg:leading-8">
-          אנחנו מטמיעים סוכני AI בכלים שהצוות כבר מכיר, ומפתחים במיוחד בשבילכם את מה שחסר. כך תוכלו לחזור מהר יותר ללידים, לטפל ביותר לקוחות ולגבות בזמן.
+          כמה זמן הולך על העתקת פניות מהוואטסאפ ל־CRM ועל תזכורות תשלום? אנחנו מחברים בין הכלים שלכם ומפתחים סוכני AI שיעשו את המעקב בשבילכם.
+        </p>
+
+        <p className="mt-5 rounded-full border border-[#72aaff]/55 px-5 py-2.5 text-[17px] text-white sm:px-7 sm:text-[20px]">
+          לא חסכנו לכם זמן או כסף? <strong className="font-medium">לא שילמתם.</strong>
         </p>
 
         <a

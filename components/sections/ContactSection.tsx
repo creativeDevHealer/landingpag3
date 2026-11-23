@@ -117,8 +117,8 @@ export default function ContactSection() {
         <div data-reveal className="lead-box w-full min-w-0 max-w-[760px] rounded-[28px] bg-white p-6 shadow-[0_30px_80px_-30px_rgba(13,38,76,0.25)] ring-1 ring-[#eef2f8] sm:p-8 lg:p-12">
           {status === "success" ? <div role="status" className="step-in"><h3 ref={formTitle} tabIndex={-1}>הפרטים שלכם אצלנו.</h3><p>תודה שפניתם. נחזור אליכם לתאם שיחה על התהליך שבחרתם.</p></div> :
           <form key={step} className="step-in" onSubmit={submit} noValidate={step === 1}>
-            <div className="step-title"><h3 ref={formTitle} tabIndex={-1}>{step === 1 ? "איפה סוכן AI יכול לעזור לכם?" : "על מה נדבר?"}</h3><span>שלב {step} מתוך 2</span></div>
-            {step === 1 && <p className="step-intro">בשיחת המיפוי נעבור על תהליך אחד בעסק ונבחר יחד מה כדאי לבנות או להטמיע קודם.</p>}
+            <div className="step-title"><h3 ref={formTitle} tabIndex={-1}>{step === 1 ? "בואו נמצא איפה אפשר לחסוך זמן" : "איזה תהליך מעכב את הצוות?"}</h3><span>שלב {step} מתוך 2</span></div>
+            {step === 1 && <p className="step-intro">בשיחת המיפוי נעבור על תהליך אחד מהיום־יום שלכם, נזהה איפה הוא נתקע ונבחר יחד מה לשנות קודם.</p>}
             {step === 1 ? <div className="contact-fields">
               {fields.map(({ key,label,type,auto }) => <div key={key}><label htmlFor={`lead-${key}`}>{label}</label>
                 <input id={`lead-${key}`} name={key} type={type} autoComplete={auto} required={key !== "email"} value={data[key]} onChange={e => edit(key,e.target.value)} dir={key === "name" ? "rtl" : "ltr"} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `error-${key}` : undefined} />
