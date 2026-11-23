@@ -1,47 +1,48 @@
 import Hero from "@/components/sections/Hero";
-// import DevToolsSection from "@/components/sections/DevToolsSection";
-import TopMarquee from "@/components/sections/TopMarquee";
-import SuccessStories from "@/components/sections/SuccessStories";
-import ModelSection from "@/components/sections/ModelSection";
 import LogosSection from "@/components/sections/LogosSection";
-import StatsSection from "@/components/sections/StatsSection";
-import ComparisonSection from "@/components/sections/ComparisonSection";
-import MosaicSection from "@/components/sections/MosaicSection";
-// import ShowcaseSection from "@/components/sections/ShowcaseSection";
-import ReasonsSection from "@/components/sections/ReasonsSection";
-import FounderStorySection from "@/components/sections/FounderStorySection";
-import ServicesSection from "@/components/sections/ServicesSection";
-import DreamCtaSection from "@/components/sections/DreamCtaSection";
-import ProcessSection from "@/components/sections/ProcessSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import FaqSection from "@/components/sections/FaqSection";
 import ContactSection from "@/components/sections/ContactSection";
+import Footer from "@/components/sections/Footer";
+import "./business.css";
+
+const examples = [
+  { id: "sales", area: "מכירות", question: "מי חזר לליד שהגיע אתמול?", pain: "הפנייה בוואטסאפ, ההערות במחברת וההצעה במייל.", solution: "מרכזים את השיחה, ההצעה והפעולה הבאה בכרטיס לקוח אחד.", flow: ["פנייה חדשה", "אחראי לטיפול", "תזכורת מעקב"] },
+  { id: "operations", area: "מלאי ותפעול", question: "יש את הפריט הזה במלאי?", pain: "הקופה מראה שנמכר פריט. באקסל הוא עדיין על המדף.", solution: "מחברים את הקופה למלאי. המכירה מעדכנת את הכמות ומתריעה כשהפריט עומד להיגמר.", flow: ["מכירה בקופה", "עדכון מלאי", "התראת חוסר"] },
+  { id: "finance", area: "כספים וגבייה", question: "על איזו חשבונית צריך להתקשר?", pain: "לפני כל שיחת גבייה מישהו משווה בין החשבוניות לתשלומים.", solution: "מתאימים תשלומים לחשבוניות ומרכזים את היתרות הפתוחות ברשימת גבייה.", flow: ["חשבונית", "התאמת תשלום", "יתרה לטיפול"] },
+];
+
+const questions = [
+  ["צריך להחליף את המערכות שלנו?", "מתחילים בבדיקה של מה שכבר יש לכם. לפעמים מספיק לשנות הגדרה במערכת הקיימת. אם חסר חיבור או כלי ייעודי, נסביר מה הוא יפתור."],
+  ["איך תדעו אם השינוי עוזר?", "בוחרים מדד שמתאים לתהליך, למשל מספר ההקלדות להזמנה או זמן התגובה לליד. משווים את אותה הפעולה לפני השינוי ואחריו."],
+  ["מי יוכל לראות את הנתונים ומי יתחזק את המערכת?", "באפיון מגדירים מי צריך לצפות בנתונים ומי רשאי לשנות אותם. לפני תחילת הפיתוח מסכמים בכתב את הבעלות, האחריות ואפשרויות התחזוקה."],
+];
 
 export default function Home() {
   return (
-    <main className="relative w-full overflow-x-hidden">
+    <>
+      <a className="skip-business" href="#examples">דילוג לתוכן</a>
       <Hero />
-      {/* White page region begins right after the hero. The marquee straddles
-          the hero's dark bottom edge, then DevTools and the rest sit on white. */}
-      <div className="relative bg-white">
-        <TopMarquee />
-        {/* <DevToolsSection /> */}
-        <SuccessStories />
-        <ModelSection />
+      <main>
         <LogosSection />
-        <StatsSection />
-        <ComparisonSection />
-        <MosaicSection />
-        {/* <ShowcaseSection /> */}
-        <ReasonsSection />
-        <FounderStorySection />
-        <ServicesSection />
-        <DreamCtaSection />
-        <ProcessSection />
+        <section id="examples" className="business-examples business-wrap">
+          <span className="section-kicker">מכירות, תפעול וכספים</span>
+          <h2>איפה העבודה נתקעת אצלכם?</h2>
+          <div className="examples-grid">
+            {examples.map(item => <article key={item.id} className={`process-card process-${item.id}`}>
+              <p className="card-area">{item.area}</p><h3>{item.question}</h3>
+              <p>{item.pain}</p><p className="card-solution">{item.solution}</p>
+              <ol aria-label="דוגמה לשלבי התהליך">{item.flow.map(s => <li key={s}>{s}</li>)}</ol>
+            </article>)}
+          </div>
+        </section>
         <TestimonialsSection />
-        <FaqSection />
+        <section className="business-faq business-wrap">
+          <h2>לפני שמתחילים</h2>
+          <div>{questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        </section>
         <ContactSection />
-      </div>
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }

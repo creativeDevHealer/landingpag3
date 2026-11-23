@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import ScrollReveal from "@/components/ScrollReveal";
 
 // Brand font (Discovery Fs) — the project uses only Light (300) and Medium
 // (500), so only those two faces are loaded.
@@ -23,10 +22,17 @@ const discovery = localFont({
   fallback: ["Assistant", "sans-serif"],
 });
 
+const title = "דיפלוי לעסקים | פחות עבודה ידנית לצוות שלכם";
+const description = "לידים, מלאי וגבייה מתפזרים בין מערכות? בשיחת מיפוי נעבור על תהליך אחד בעסק ונבחר יחד מה לשפר קודם.";
+
 export const metadata: Metadata = {
-  title: "deploy — פיתוח מוצר בסטנדרט בינלאומי",
-  description:
-    "עיצוב ופיתוח ליזמים שרוצים לצאת לשוק חזק ומהר. בסטנדרט עיצובי של מותגי ענק, בשילוב פיתוח חכם ויעיל שמבוסס על AI ו-Low-Code.",
+  metadataBase: new URL("https://business.dply.co"),
+  title, description,
+  alternates: { canonical: "/" },
+  icons: { icon: "/assets/brand/deploy-icon.svg" },
+  openGraph: { type: "website", locale: "he_IL", url: "/", siteName: "Deploy", title, description,
+    images: [{ url: "/assets/brand/business-share.jpg", width: 1200, height: 630, alt: "דיפלוי לעסקים – שיחת מיפוי לעבודה ידנית בצוות" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/assets/brand/business-share.jpg"] },
 };
 
 export default function RootLayout({
@@ -36,7 +42,6 @@ export default function RootLayout({
     <html lang="he" dir="rtl" className={discovery.variable}>
       <body className="font-sans antialiased overflow-x-hidden">
         {children}
-        <ScrollReveal />
       </body>
     </html>
   );
