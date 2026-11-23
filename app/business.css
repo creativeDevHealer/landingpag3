@@ -43,7 +43,15 @@ a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #26
   .option-field label { padding:8px; }
 }
 
-.workflow-table-wrap { margin:46px auto 0; padding-block:12px; }
+.sector-picker { margin:22px auto 0; display:flex; justify-content:center; flex-wrap:wrap; gap:7px; }
+.sector-picker button { border:1px solid #bed3df; color:#264b58; border-radius:999px; padding:7px 14px; font-size:16px; background:#fff; }
+.sector-picker button[aria-pressed="true"] { background:#123541; border-color:#123541; color:#fff; }
+.sector-picker button:hover:not([aria-pressed="true"]) { background:#eff6fb; }
+.compare-groups { width:fit-content; margin:24px auto 0; padding:4px; display:flex; border:1px solid #bfd4e5; border-radius:14px; background:#f4f9fd; }
+.compare-groups button { padding:8px 18px; color:#365361; border-radius:10px; font-weight:500; }
+.compare-groups button[aria-pressed="true"] { background:#123541; color:white; }
+.compare-groups button:hover:not([aria-pressed="true"]) { background:#e3eff8; }
+.workflow-table-wrap { margin:13px auto 0; padding-block:12px; }
 .workflow-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; color:#29434e; font-size:clamp(15px,1.16vw,18px); line-height:1.38; }
 .workflow-table th, .workflow-table td { padding:14px clamp(8px,1vw,16px); vertical-align:middle; text-align:center; }
 .workflow-table thead th { font-size:1.18em; font-weight:500; background:white; height:80px; }
@@ -70,6 +78,7 @@ a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #26
 .comparison-check img { flex:none; width:18px; height:18px; }
 .compare-controls { display:none; }
 @media (max-width:1099px) {
+  .compare-groups { display:none; }
   .compare-controls { display:flex; align-items:center; justify-content:center; gap:10px; color:#123542; }
   .compare-controls select { max-width:55%; border:1px solid #aac6d8; border-radius:10px; padding:8px 12px; font:inherit; background:white; }
   .workflow-table-wrap { margin:17px auto 0; max-width:780px; }

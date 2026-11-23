@@ -1,28 +1,41 @@
-type Card = {
-  graphic: string;
-  title: string;
-  desc: string;
-};
+"use client";
 
-const cards: Card[] = [
-  {
-    graphic: "/assets/model/graphic-1.svg",
-    title: "מכירות · להגדיל את מחזור המכירות",
-    desc: "ליד נכנס ל־CRM, הסוכן מכין הצעה ופותח מעקב. איש המכירות רואה אילו הצעות מחכות לתשובה ויכול לחזור ללקוח בזמן כדי לסגור עסקה.",
-  },
-  {
-    graphic: "/assets/model/graphic-3.png",
-    title: "תפעול · יותר לקוחות באותו צוות",
-    desc: "הזמנה מאושרת פותחת משימות למחסן ולשירות. הסוכן בודק מה חסר ומעדכן את האחראי. כך הצוות יכול לטפל ביותר לקוחות בלי לתאם כל שלב ידנית.",
-  },
-  {
-    graphic: "/assets/model/graphic-2.png",
-    title: "גבייה · פחות מרדף אחרי תשלומים",
-    desc: "המערכת מרכזת חשבוניות ותשלומים. הסוכן מתאים תקבולים ומכין תזכורות לאישור. בכל בוקר ברור מי כבר שילם ולמי צריך לחזור.",
-  },
+import { useState } from "react";
+
+type Card = { title: string; desc: string };
+type Sector = { name: string; cards: [Card, Card, Card] };
+
+const graphics = ["/assets/model/graphic-1.svg", "/assets/model/graphic-3.png", "/assets/model/graphic-2.png"];
+
+const sectors: Sector[] = [
+  { name: "כלל העסקים", cards: [
+    { title: "מכירות · מפנייה להצעה", desc: "ליד נכנס ל־CRM. הסוכן מכין הצעה לאישור ומזכיר לאיש המכירות לחזור ללקוח בזמן." },
+    { title: "שירות ותפעול · מה קורה עם ההזמנה?", desc: "הסוכן בודק את הסטטוס במערכת ועונה ללקוח. אם חסר פריט, האחראי מקבל את פרטי ההזמנה לטיפול." },
+    { title: "גבייה · למי עוד צריך לחזור?", desc: "המערכת מתאימה תקבולים לחשבוניות ומכינה תזכורות לאישור. בבוקר רואים מי שילם ואצל מי דרוש בירור." },
+  ] },
+  { name: "נדל״ן וניהול נכסים", cards: [
+    { title: "מכירות · מפנייה לסיור בנכס", desc: "מתעניין משאיר פרטים. הסוכן מציע מועדים לסיור בנכס שביקש לראות, קובע ביומן ומעדכן את כרטיס הלקוח." },
+    { title: "שירות דיירים · מתקלה לתיקון", desc: "דייר מדווח על נזילה. נפתחת קריאה עם הנכס והתמונה, מנהל האחזקה מקבל אותה והדייר מקבל עדכון כשהטיפול מסתיים." },
+    { title: "כספים · תשלומים לפי נכס", desc: "מנהל הנכסים רואה אילו דמי ניהול שולמו, איזו העברה עוד לא זוהתה ולמי כדאי לשלוח תזכורת." },
+  ] },
+  { name: "חברות שירות ותחזוקה", cards: [
+    { title: "מכירות · הצעה לביקור טכנאי", desc: "בקשה מהמייל כוללת כתובת ותיאור תקלה. הסוכן מכין הצעת מחיר לפי המחירון ומעביר אותה לאישור." },
+    { title: "שירות · איפה הטכנאי?", desc: "הלקוח מקבל עדכון מלוח השיבוצים. אם הטכנאי מתעכב, הסדרן רואה למי צריך לתאם מועד חדש." },
+    { title: "חיוב · עם סיום העבודה", desc: "דוח ביקור חתום עובר להנהלת החשבונות. הצוות רואה אילו עבודות הסתיימו ועדיין מחכות לחיוב." },
+  ] },
+  { name: "מרפאות ומכונים", cards: [
+    { title: "קבלה · מפנייה לתור", desc: "לקוח מבקש לקבוע תור. המערכת מציעה שעה פנויה לפי סוג הביקור ושומרת את פרטי התיאום ביומן." },
+    { title: "שירות · ביטולים ושינויי תור", desc: "התפנה תור למחר. הסוכן מציע אותו לממתינים לפי הסדר, ומעדכן את המזכירות ברגע שהמועד נתפס." },
+    { title: "כספים · התאמת תשלום לביקור", desc: "המזכירות רואה אילו ביקורים שולמו ואילו מסמכים חסרים, בלי להשוות ידנית בין היומן למערכת החשבוניות." },
+  ] },
+  { name: "מסחר והפצה", cards: [
+    { title: "מכירות · האם הפריט במלאי?", desc: "נציג מקבל פנייה על מוצר. המערכת בודקת מלאי ומחיר ומכינה הצעה לפי הכמות שהלקוח ביקש." },
+    { title: "שירות · איפה המשלוח שלי?", desc: "הסוכן בודק את מצב המשלוח ועונה ללקוח. הזמנה שהגיעה חלקית עוברת לנציג עם רשימת הפריטים החסרים." },
+    { title: "כספים · מה סופק ומה חויב?", desc: "תעודות המשלוח מושוות לחשבוניות. הנהלת החשבונות מקבלת לבדיקה הזמנות שסופקו ועדיין לא חויבו." },
+  ] },
 ];
 
-function ModelCard({ card, delay }: { card: Card; delay: number }) {
+function ModelCard({ card, graphic, delay }: { card: Card; graphic: string; delay: number }) {
   return (
     <article
       data-reveal
@@ -31,7 +44,7 @@ function ModelCard({ card, delay }: { card: Card; delay: number }) {
     >
       <div className="relative aspect-[389/237] w-full shrink-0 bg-gradient-to-b from-[#eef5ff] to-white">
         <img loading="lazy" decoding="async"
-          src={card.graphic}
+          src={graphic}
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -50,6 +63,7 @@ function ModelCard({ card, delay }: { card: Card; delay: number }) {
 }
 
 export default function ModelSection() {
+  const [sector, setSector] = useState(sectors[0]);
   return (
     <section id="examples" className="bg-white pb-14 pt-7 sm:pt-10 lg:pb-20 lg:pt-12">
       <div className="mx-auto max-w-[1200px] px-6">
@@ -66,10 +80,16 @@ export default function ModelSection() {
           </h2>
         </div>
 
-        {/* cards — three equal columns */}
-        <div className="mt-6 grid grid-cols-1 sm:mt-8 gap-6 md:grid-cols-3 md:items-stretch">
-          {cards.map((card, i) => (
-            <ModelCard key={card.title} card={card} delay={i * 80} />
+        <div className="sector-picker" role="group" aria-label="דוגמאות לפי סוג העסק">
+          {sectors.map(item => (
+            <button key={item.name} type="button" aria-pressed={sector === item} aria-controls="sector-examples" onClick={() => setSector(item)}>
+              {item.name}
+            </button>
+          ))}
+        </div>
+        <div id="sector-examples" className="mt-6 grid grid-cols-1 sm:mt-8 gap-6 md:grid-cols-3 md:items-stretch">
+          {sector.cards.map((card, i) => (
+            <ModelCard key={graphics[i]} card={card} graphic={graphics[i]} delay={i * 80} />
           ))}
         </div>
 
